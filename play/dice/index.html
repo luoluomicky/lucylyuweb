@@ -59,6 +59,8 @@ h1 svg{width:34px;height:34px}
 .shake{animation:shake .45s}
 /* side */
 .who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.who.three .chip{padding:5px 3px;gap:3px;justify-content:center}.who.three .chip svg{width:26px;height:21px}.who.three .chip b{font-size:14px;overflow:visible}
+.sheet.two{gap:10px}.two .hero{width:110px;height:90px}.two .stk{width:66px;height:66px;padding:9px;border-radius:20px}
 .chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:16px;border:2px solid transparent;opacity:.5;transition:.25s}
 .chip svg{width:38px;height:31px;flex:none}
 .chip b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -103,7 +105,7 @@ h1 svg{width:34px;height:34px}
 .stk.gone{opacity:.25}
 .stk svg,.wall svg{width:100%;height:100%}
 .pri{border:0;border-radius:18px;min-height:52px;padding:0 28px;background:var(--ink);color:var(--card);font-size:18px;font-weight:600}
-.set{text-align:left}
+.set,.hi .field{text-align:left}
 .field{display:grid;gap:8px}
 .field label{font-weight:600}
 .field small{color:var(--soft);font-size:13px}
@@ -178,6 +180,18 @@ h1 svg{width:34px;height:34px}
    <ellipse cx="22.5" cy="32" rx="3" ry="1.8" fill="#ff6f93" opacity=".5"/><ellipse cx="41.5" cy="32" rx="3" ry="1.8" fill="#ff6f93" opacity=".5"/>
    <path d="M29.6 31.6q2.4 2.4 4.8 0" fill="none" stroke="#2a2320" stroke-width="1.4" stroke-linecap="round"/>
   </symbol>
+  <symbol id="monster" viewBox="9 -1 46 52">
+   <ellipse cx="32" cy="49" rx="15" ry="2.5" fill="#000" opacity=".12"/>
+   <path d="M20 13 17.5 3.5l9 6.5z" fill="var(--m)"/><path d="M44 13l2.5-9.5-9 6.5z" fill="var(--m)"/>
+   <rect x="23.5" y="41" width="6.5" height="6.5" rx="3.2" fill="var(--m)"/><rect x="34" y="41" width="6.5" height="6.5" rx="3.2" fill="var(--m)"/>
+   <rect x="14" y="10" width="36" height="34" rx="11" fill="var(--c)"/>
+   <rect x="18.5" y="13.5" width="13" height="5" rx="2.5" fill="#fff" opacity=".28"/>
+   <circle cx="25" cy="25" r="5.4" fill="#fff"/><circle cx="39" cy="25" r="5.4" fill="#fff"/>
+   <circle cx="26.2" cy="26" r="2.7" fill="#2a2320"/><circle cx="37.8" cy="26" r="2.7" fill="#2a2320"/>
+   <path d="M25.5 34q6.5 5 13 0" fill="none" stroke="#2a2320" stroke-width="1.7" stroke-linecap="round"/>
+   <rect x="29.8" y="35.6" width="2.8" height="2.6" rx=".7" fill="#fff"/>
+   <g fill="#fff" opacity=".75"><circle cx="18.6" cy="33.5" r="1.3"/><circle cx="45.4" cy="33.5" r="1.3"/><circle cx="20.6" cy="37.6" r="1.3"/><circle cx="43.4" cy="37.6" r="1.3"/></g>
+  </symbol>
   <symbol id="s-star" viewBox="0 0 48 48"><polygon transform="scale(2)" fill="#f5b82e" points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6"/></symbol>
   <symbol id="s-moon" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A14 14 0 0 1 30 6z" fill="#b6a3e6"/></symbol>
   <symbol id="s-heart" viewBox="0 0 48 48"><path d="M24 41S7 31 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 13-17 23-17 23z" fill="#ef6f8a"/></symbol>
@@ -207,13 +221,23 @@ h1 svg{width:34px;height:34px}
  </aside>
 </main>
 
+<div class="ov" id="ovHi" hidden><div class="sheet hi">
+ <svg class="hero" viewBox="0 0 64 52" style="--c:#f28bb0;--m:#c4567f" aria-hidden="true"><use href="#egg"/></svg>
+ <h2>欢迎来到骰子乐园</h2>
+ <p class="sub">两个骰子加起来是几？摇一摇，数一数。</p>
+ <div class="field"><label for="hi0">小朋友叫什么？</label><input id="hi0" maxlength="6" placeholder="比如：豆豆" autocomplete="off"></div>
+ <div class="field"><label for="hi1">和谁一起玩？</label><div class="seg" id="hiWho"><button data-v="妈妈">妈妈</button><button data-v="爸爸">爸爸</button><button data-v="奶奶">奶奶</button><button data-v="爷爷">爷爷</button><button data-v="外婆">外婆</button><button data-v="外公">外公</button></div><input id="hi1" maxlength="6" placeholder="也可以自己写" autocomplete="off"></div>
+ <small class="sub">名字只存在这台设备上，之后可以在「设置」里改。</small>
+ <div class="acts" style="justify-content:center"><button class="pri" id="hiGo">开始玩</button></div>
+</div></div>
 <div class="ov" id="ovWin" hidden><div class="sheet" id="winBody"></div></div>
 <div class="ov" id="ovStk" hidden><div class="sheet"><h2>贴纸墙</h2><div class="wall" id="wall"></div><div class="acts"><button class="pri" data-close>好了</button></div></div></div>
 <div class="ov" id="ovSet" hidden><div class="sheet set">
  <h2>设置</h2>
+ <div class="field"><label>玩法</label><div class="seg" id="segPlay"><button data-v="team">一起打骰子怪</button><button data-v="duel">两人对战</button></div><small>一起打骰子怪：两个玩家一队，轮流摇、轮流数，对手是电脑。切换后重新开局。</small></div>
  <div class="field"><label>棋子形象</label><div class="seg" id="segPiece"><button data-v="pony">小马</button><button data-v="egg">圆蛋蛋</button></div></div>
- <div class="field"><label for="n0">玩家一</label><input id="n0" maxlength="6" autocomplete="off"><div class="sw" data-p="0"></div></div>
- <div class="field"><label for="n1">玩家二</label><input id="n1" maxlength="6" autocomplete="off"><div class="sw" data-p="1"></div></div>
+ <div class="field"><label for="n0">小朋友的昵称</label><input id="n0" maxlength="6" autocomplete="off"><div class="sw" data-p="0"></div></div>
+ <div class="field"><label for="n1">一起玩的人</label><input id="n1" maxlength="6" autocomplete="off"><div class="sw" data-p="1"></div></div>
  <div class="field"><label>赛跑：每人几个棋子</label><div class="seg" id="segPer"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
  <div class="field"><label>赛跑：赛道</label><div class="seg" id="segLen"><button data-v="3">快一点</button><button data-v="5">中等</button><button data-v="7">和书上一样长</button></div></div>
  <div class="field"><label>连成一线：连几颗算赢</label><div class="seg" id="segNeed"><button data-v="3">3 颗</button><button data-v="4">4 颗（和书上一样）</button></div></div>
@@ -231,16 +255,20 @@ const STAR='12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1
 const COLORS=[['#ef6f53','#b8462f'],['#4a86c8','#2c5c95'],['#e9a823','#a5710c'],['#9a63b5','#69408a'],['#f28bb0','#c4567f']];
 const STK=['star','moon','heart','flower','rainbow','sun','cloud','pony'];
 const store={get(k,d){try{const v=localStorage.getItem('dicepark-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('dicepark-'+k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({names:['豆豆','妈妈'],colors:[0,1],per:3,len:3,need:3,piece:'pony',hint:false,sound:true},store.get('cfg',{}));
-if(cfg.v!==2){cfg.len=3;cfg.need=3;cfg.v=2;store.set('cfg',cfg)}
+const had=store.get('cfg',null)!==null;
+const cfg=Object.assign({names:['宝贝','妈妈'],colors:[4,1],per:3,len:3,need:3,piece:'egg',play:'team',hint:false,sound:true},store.get('cfg',{}));
+{const v=cfg.v||0;if(v<2){cfg.len=3;cfg.need=3}if(v<3){cfg.piece='egg';if(cfg.colors[1]!==4)cfg.colors[0]=4}if(v<4)cfg.play='team';if(v<5){cfg.named=had;cfg.v=5;store.set('cfg',cfg)}}
 let stickers=store.get('stickers',[]),allT=store.get('tally',Array(13).fill(0)),mode=store.get('mode','race'),tAll=false,hintTok=0;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd=n=>Math.floor(Math.random()*n),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pc=p=>COLORS[cfg.colors[p]],nm=p=>cfg.names[p]||(p?'妈妈':'豆豆');
+const MON=['#4fa39a','#2f6f68'];
+const pc=p=>p===2?MON:COLORS[cfg.colors[cfg.play==='team'?0:p]],nm=p=>p===2?'骰子怪':(cfg.names[p]||(p?'妈妈':'宝贝'));
+const piece=p=>p===2?'monster':cfg.piece;
+const mover=(S,o)=>o===2?'骰子怪':(S.team?'我们的':`${nm(o)}的`)+PW();
 const PW=()=>cfg.piece==='egg'?'蛋蛋':'小马',PN=()=>cfg.piece==='egg'?'一个蛋蛋':'一匹小马';
 const vars=p=>`--c:${pc(p)[0]};--m:${pc(p)[1]}`;
-const ponySVG=(p,cls='')=>`<svg class="${cls}" viewBox="0 0 64 52" style="${vars(p)}" aria-hidden="true"><use href="#${cfg.piece}"/></svg>`;
+const ponySVG=(p,cls='')=>`<svg class="${cls}" viewBox="0 0 64 52" style="${vars(p)}" aria-hidden="true"><use href="#${piece(p)}"/></svg>`;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const saveCfg=()=>store.set('cfg',cfg);
 const dice=[$('#d0'),$('#d1')];
@@ -275,9 +303,10 @@ function cheer(el,p,t){sparkle(el,p);const d=$('#dice');d.classList.remove('yay'
 /* game state */
 const states={};
 function fresh(m){
- if(m==='race')return{m,phase:'pick',own:Array(13).fill(-1),pos:Array(13).fill(0),pick:0,turn:0,dice:null,wait:false,busy:false,tally:Array(13).fill(0),over:false,rolls:0,len:cfg.len,per:cfg.per,msg:`${nm(0)}，先选${PN()}`};
+ const team=cfg.play==='team';
+ if(m==='race')return{m,team,hp:0,phase:'pick',own:Array(13).fill(-1),pos:Array(13).fill(0),pick:0,turn:0,dice:null,wait:false,busy:false,tally:Array(13).fill(0),over:false,rolls:0,len:cfg.len,per:cfg.per,msg:team?`${nm(0)}，帮我们队选${PN()}`:`${nm(0)}，先选${PN()}`};
  const nums=[];for(let t=2;t<=12;t++)for(let k=0;k<6-Math.abs(7-t);k++)nums.push(t);
- return{m,cells:shuffle(nums).map(n=>({n,o:-1})),turn:0,dice:null,wait:false,busy:false,tally:Array(13).fill(0),over:false,rolls:0,need:cfg.need,line:[],msg:`${nm(0)} 摇骰子`};
+ return{m,team,hp:0,cells:shuffle(nums).map(n=>({n,o:-1})),turn:0,dice:null,wait:false,busy:false,tally:Array(13).fill(0),over:false,rolls:0,need:cfg.need,line:[],msg:`${nm(0)} 摇骰子`};
 }
 const cur=()=>states[mode];
 function setMsg(t,S=cur()){S.msg=t;if(S===cur())$('#msg').textContent=t}
@@ -294,26 +323,30 @@ function render(){const S=cur();$('.tabs button[data-m=race]').textContent=PW()+
 function renderRace(S){const n=S.len+1,t=sum(S);
  $('#board').innerHTML=`<div class="race${S.phase==='pick'?' picking':''}" style="--n:${n}">`+Array.from({length:12},(_,k)=>{const r=k+1,o=S.own[r];
   const cls=['row'];if(o>=0)cls.push('own');if(o>=0&&S.pos[r]>=S.len)cls.push('won');if(cfg.hint&&S.wait&&r===t)cls.push('cue');
-  return `<div class="${cls.join(' ')}" data-r="${r}" style="${o>=0?vars(o):''}"><button class="num" aria-label="${r} 号">${r}</button><div class="track">${Array.from({length:n},(_,i)=>i===n-1?`<svg class="goal" viewBox="0 0 24 24"><polygon points="${STAR}"/></svg>`:`<i${i?'':' class="start"'}></i>`).join('')}${o>=0?`<svg class="pony" viewBox="0 0 64 52" style="--p:${S.pos[r]}"><use href="#${cfg.piece}"/></svg>`:''}</div></div>`}).join('')+'</div>'}
+  return `<div class="${cls.join(' ')}" data-r="${r}" style="${o>=0?vars(o):''}"><button class="num" aria-label="${r} 号">${r}</button><div class="track">${Array.from({length:n},(_,i)=>i===n-1?`<svg class="goal" viewBox="0 0 24 24"><polygon points="${STAR}"/></svg>`:`<i${i?'':' class="start"'}></i>`).join('')}${o>=0?`<svg class="pony" viewBox="0 0 64 52" style="--p:${S.pos[r]}"><use href="#${piece(o)}"/></svg>`:''}</div></div>`}).join('')+'</div>'}
 function renderFour(S){const t=sum(S);
  $('#board').innerHTML=`<div class="four">${S.cells.map((c,i)=>{const cls=['cell'];if(c.o>=0)cls.push('on');if(cfg.hint&&S.wait&&c.o<0&&c.n===t)cls.push('can');if(S.line.includes(i))cls.push('win');
   return `<button class="${cls.join(' ')}" data-i="${i}" style="${c.o>=0?vars(c.o):''}">${c.n}</button>`}).join('')}</div>`}
-function renderWho(S){const act=S.m==='race'&&S.phase==='pick'?S.pick:S.turn;
- $('#who').innerHTML=[0,1].map(p=>`<div class="chip${p===act&&!S.over?' on':''}" style="${vars(p)}">${ponySVG(p)}<b>${esc(nm(p))}</b></div>`).join('')}
+function renderWho(S){const act=S.m==='race'&&S.phase==='pick'?S.pick:S.turn;$('#who').classList.toggle('three',S.team);
+ $('#who').innerHTML=(S.team?[0,1,2]:[0,1]).map(p=>`<div class="chip${p===act&&!S.over?' on':''}" style="${vars(p)}">${ponySVG(p)}<b>${esc(nm(p))}</b></div>`).join('')}
 const barsHTML=(arr,from)=>{const mx=Math.max(1,...arr.slice(from));return `<div class="bars" style="--k:${13-from}">${arr.slice(from).map((v,i)=>`<div title="${i+from}：${v} 次"><span style="height:${v?Math.max(6,v/mx*100):0}%"></span><em>${i+from}</em></div>`).join('')}</div>`};
 function renderBars(S){$('#tMode').textContent=tAll?'全部':'这一局';$('#bars').outerHTML=barsHTML(tAll?allT:S.tally,S.m==='race'?1:2).replace('class="bars"','class="bars" id="bars"')}
-function renderRoll(S){const b=$('#roll');b.style.setProperty('--pc',pc(S.turn)[0]);b.textContent=S.m==='race'&&S.phase==='pick'?'先选'+PW():'摇骰子';
- b.disabled=S.busy||S.wait||S.over||(S.m==='race'&&S.phase==='pick')}
+function renderRoll(S){const b=$('#roll');b.style.setProperty('--pc',pc(S.turn)[0]);b.textContent=S.m==='race'&&S.phase==='pick'?(S.pick===2?'骰子怪在挑':'先选'+PW()):S.turn===2?'骰子怪的回合':'摇骰子';
+ b.disabled=S.busy||S.wait||S.over||S.turn===2||(S.m==='race'&&S.phase==='pick')}
 
 /* flow */
-function next(S){S.busy=false;S.wait=false;S.turn=1-S.turn;S.msg=`${nm(S.turn)} 摇骰子`;if(S===cur())render()}
-async function roll(){const S=cur();if(S.busy||S.wait||S.over||(S.m==='race'&&S.phase==='pick'))return;
- S.busy=true;hintTok++;clearLit();renderRoll(S);sfx.rattle();
+function next(S){S.busy=false;S.wait=false;
+ if(S.team&&S.m==='four'){if(S.turn===2)S.turn=S.hp;else{S.hp=1-S.turn;S.turn=2}}else S.turn=1-S.turn;
+ S.msg=S.turn===2?'轮到骰子怪':`${nm(S.turn)} 摇骰子`;if(S===cur())render();
+ if(S.turn===2)setTimeout(()=>monsterFour(S),900)}
+async function rollDice(S){hintTok++;clearLit();sfx.rattle();
  dice.forEach(d=>{d.classList.remove('tumble');void d.offsetWidth;d.classList.add('tumble')});
- for(let i=0;i<8;i++){dice.forEach(d=>face(d,1+rnd(6)));await sleep(78)}
+ for(let i=0;i<8;i++){if(S===cur())dice.forEach(d=>face(d,1+rnd(6)));await sleep(78)}
  const a=1+rnd(6),b=1+rnd(6),t=a+b;S.dice=[a,b];S.rolls++;S.tally[t]++;allT[t]++;store.set('tally',allT);
- if(S===cur()){face(dice[0],a);face(dice[1],b)}
- if(S.m==='four'&&!S.cells.some(c=>c.n===t&&c.o<0)){setMsg(`一共 ${t} 个点，${t} 都被占满了，换 ${nm(1-S.turn)}`,S);say(`一共${t}，没有空位了`);if(S===cur())renderBars(S);await sleep(2000);next(S);return}
+ if(S===cur()){face(dice[0],a);face(dice[1],b);renderBars(S)}return t}
+async function roll(){const S=cur();if(S.busy||S.wait||S.over||S.turn===2||(S.m==='race'&&S.phase==='pick'))return;
+ S.busy=true;renderRoll(S);const t=await rollDice(S);
+ if(S.m==='four'&&!S.cells.some(c=>c.n===t&&c.o<0)){setMsg(`一共 ${t} 个点，${t} 都被占满了，这次跳过`,S);say(`一共${t}，没有空位了`);await sleep(2000);next(S);return}
  S.busy=false;S.wait=true;S.msg=S.m==='race'?'两个骰子加起来\n一共几个点？点那一行':'两个骰子加起来\n一共几个点？找到这个数';
  if(S===cur())render();if(S.rolls<=2)say('两个骰子加起来，一共几个点？')}
 async function countHint(){const S=cur();if(!S.wait||!S.dice)return;const tok=++hintTok;clearLit();
@@ -325,49 +358,69 @@ async function countHint(){const S=cur();if(!S.wait||!S.dice)return;const tok=++
 function wrong(el){sfx.soft();shake(el);countHint()}
 
 async function tapRace(r,el){const S=states.race;if(S.busy||S.over)return;
- if(S.phase==='pick'){if(S.own[r]!==-1)return;S.own[r]=S.pick;sfx.pop();
-  const cnt=p=>S.own.filter(o=>o===p).length,other=1-S.pick;
-  if(cnt(other)<S.per)S.pick=other;else if(cnt(S.pick)>=S.per)S.phase='play';
-  S.msg=S.phase==='play'?`${PW()}都站好啦！${nm(S.turn)} 先摇骰子`:`${nm(S.pick)}，选${PN()}`;
-  render();sparkle($(`.row[data-r="${r}"] .pony`),S.own[r]);return}
+ if(S.phase==='pick'){if(S.own[r]!==-1||S.pick===2)return;S.own[r]=S.team?0:S.pick;if(S.team)S.hp=1-S.pick;sfx.pop();
+  afterPick(S,true);render();sparkle($(`.row[data-r="${r}"] .pony`),S.own[r]);return}
  if(!S.wait)return;const[a,b]=S.dice,t=a+b;
  if(r!==t){wrong(el);return}
  S.wait=false;S.busy=true;hintTok++;clearLit();$$('.row.cue').forEach(x=>x.classList.remove('cue'));renderRoll(S);setCount(t);const o=S.own[t];
  if(o<0){sfx.pop();say(`一共${t}，${t}号没有${PW()}`);setMsg(`${a} 和 ${b}，一共 ${t}。${t} 号没有${PW()}，大家歇一下`,S);shake(el);await sleep(1600);next(S);return}
- S.pos[t]++;sfx.good();say(`一共${t}，${nm(o)}的${PW()}跑一步`);setMsg(`${a} 和 ${b}，一共 ${t}！${nm(o)}的${PW()}跑一步`,S);
+ S.pos[t]++;sfx.good();say(`一共${t}，${mover(S,o)}跑一步`);setMsg(`${a} 和 ${b}，一共 ${t}！${mover(S,o)}跑一步`,S);
  const pony=el.querySelector('.pony');pony.style.setProperty('--p',S.pos[t]);pony.classList.remove('hop');void pony.getBoundingClientRect();pony.classList.add('hop');
  await sleep(600);cheer(pony,o,t);
  if(S.pos[t]>=S.len){S.over=true;el.classList.add('won');renderRoll(S);await sleep(500);win(S,o,t);return}
  await sleep(900);next(S)}
 
+function afterPick(S,human){const cnt=p=>S.own.filter(o=>o===p).length;
+ if(S.team){const nT=cnt(0)<S.per,nM=cnt(2)<S.per;if(!nT&&!nM)S.phase='play';else if(human&&nM||!nT)S.pick=2;else S.pick=S.hp}
+ else{const other=1-S.pick;if(cnt(other)<S.per)S.pick=other;else if(cnt(S.pick)>=S.per)S.phase='play'}
+ S.msg=S.phase==='play'?`都站好啦！${nm(S.turn)} 先摇骰子`:S.pick===2?'骰子怪在挑……':S.team?`${nm(S.pick)}，帮我们队选${PN()}`:`${nm(S.pick)}，选${PN()}`;
+ if(S.phase==='pick'&&S.pick===2){S.busy=true;setTimeout(()=>monsterPick(S),900)}}
+function monsterPick(S){const free=[];for(let r=1;r<=12;r++)if(S.own[r]<0)free.push(r);const r=free[rnd(free.length)];
+ S.own[r]=2;S.busy=false;sfx.pop();afterPick(S,false);if(S===cur()){render();sparkle($(`.row[data-r="${r}"] .pony`),2,30)}}
 function findLine(S){const g=(r,c)=>r>=0&&r<6&&c>=0&&c<6?S.cells[r*6+c].o:-2;
  for(let r=0;r<6;r++)for(let c=0;c<6;c++){const o=g(r,c);if(o<0)continue;
   for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){let k=1;while(k<S.need&&g(r+dr*k,c+dc*k)===o)k++;if(k===S.need)return Array.from({length:k},(_,j)=>(r+dr*j)*6+c+dc*j)}}return null}
 async function tapFour(i,el){const S=states.four;if(S.busy||S.over||!S.wait)return;const c=S.cells[i],[a,b]=S.dice,t=a+b;
  if(c.n!==t){wrong(el);return}
  if(c.o>=0){sfx.soft();shake(el);setMsg(`这个 ${t} 已经有人了，找另一个 ${t}`,S);return}
- S.wait=false;S.busy=true;hintTok++;c.o=S.turn;sfx.good();say(`一共${t}`);S.msg=`对！${a} 和 ${b}，一共 ${t}`;render();setCount(t);cheer($(`.cell[data-i="${i}"]`),S.turn,t);
+ S.wait=false;S.busy=true;hintTok++;c.o=S.team?0:S.turn;sfx.good();say(`一共${t}`);S.msg=`对！${a} 和 ${b}，一共 ${t}`;render();setCount(t);cheer($(`.cell[data-i="${i}"]`),S.turn,t);
  const line=findLine(S);
- if(line){S.over=true;S.line=line;render();await sleep(900);win(S,S.turn);return}
+ if(line){S.over=true;S.line=line;render();await sleep(900);win(S,c.o);return}
  if(S.cells.every(x=>x.o>=0)){S.over=true;render();await sleep(600);showEnd(S,-1);return}
  await sleep(1100);next(S)}
 
-function win(S,p,t){sfx.win();say(`${nm(p)}赢啦！`);const cols=[pc(p)[0],'#f5b82e','#ffffff',pc(p)[1],'#9cc58a'];cannons(cols);rain(cols);setTimeout(()=>{showEnd(S,p,t);burst(innerWidth/2,innerHeight*.3,70,cols)},calm?200:2000)}
-function showEnd(S,p,t){const pick=shuffle(STK).slice(0,3);
- $('#winBody').innerHTML=(p<0?`<h2>平局！</h2><p class="sub">棋盘都放满了</p>`:`${ponySVG(p,'hero')}<h2>${esc(nm(p))} 赢啦！</h2><p class="sub">${S.m==='race'?`${t} 号${PW()}第一个跑到星星`:`${S.need} 颗连成了一条线`}</p>`)+
+async function monsterFour(S){if(S.over||S.turn!==2)return;if(S!==cur()){S.monPending=true;return}
+ S.busy=true;setMsg('骰子怪摇骰子……',S);renderRoll(S);const t=await rollDice(S),[a,b]=S.dice;
+ const free=S.cells.map((c,i)=>c.n===t&&c.o<0?i:-1).filter(i=>i>=0);if(S===cur())setCount(t);
+ if(!free.length){setMsg(`骰子怪摇到 ${t}，${t} 都被占满了`,S);await sleep(1800);next(S);return}
+ setMsg(`骰子怪摇到 ${a} 和 ${b}，一共 ${t}`,S);await sleep(1400);
+ const i=bestCell(S,free);S.cells[i].o=2;sfx.pop();if(S===cur()){render();setCount(t);sparkle($(`.cell[data-i="${i}"]`),2,30)}
+ const line=findLine(S);
+ if(line){S.over=true;S.line=line;if(S===cur())render();await sleep(900);win(S,2);return}
+ if(S.cells.every(x=>x.o>=0)){S.over=true;if(S===cur())render();await sleep(600);showEnd(S,-1);return}
+ await sleep(1000);next(S)}
+function bestCell(S,free){const sc=free.map(i=>{const r=Math.floor(i/6),c=i%6;let v=Math.random()*1.5;
+ for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const rr=r+dr,cc=c+dc;if((dr||dc)&&rr>=0&&rr<6&&cc>=0&&cc<6&&S.cells[rr*6+cc].o===2)v++}return v});
+ return free[sc.indexOf(Math.max(...sc))]}
+function win(S,p,t){sfx.win();say(p===2?'骰子怪这局运气好！':S.team?'我们赢啦！':`${nm(p)}赢啦！`);const cols=[pc(p)[0],'#f5b82e','#ffffff',pc(p)[1],'#9cc58a'];if(p!==2)cannons(cols);rain(cols);setTimeout(()=>{showEnd(S,p,t);burst(innerWidth/2,innerHeight*.3,70,cols)},calm?200:2000)}
+function showEnd(S,p,t){
+ const head=p<0?`<h2>平局！</h2><p class="sub">棋盘都放满了</p>`:`${ponySVG(p,'hero')}<h2>${p===2?'骰子怪这局运气好':S.team?'我们赢啦！':esc(nm(p))+' 赢啦！'}</h2><p class="sub">${S.m==='race'?`${t} 号${p===2?'骰子怪':PW()}第一个跑到星星`:`${S.need} 颗连成了一条线`}</p>`;
+ const luck=p<0?'':p===2?'谁赢是骰子说了算，下一局看看它帮谁':S.team?'骰子今天站在我们这边！':'谁先到是骰子说了算';
+ const who=S.team?[['我们',0,'挑一张贴纸，贴到我们的贴纸墙']]:[0,1].map(q=>[nm(q),q,`${esc(nm(q))}，挑一张贴纸`]);
+ $('#winBody').classList.toggle('two',who.length>1);$('#winBody').innerHTML=head+(luck?`<p>${luck}</p>`:'')+
  barsHTML(S.tally,S.m==='race'?1:2)+`<p class="ask">这一局，哪个数字出现得最多？</p>`+
- (p<0?'':`<p class="sub">${esc(nm(p))}，挑一张贴纸</p><div class="pick" data-p="${p}">${pick.map(k=>`<button class="stk" data-k="${k}" aria-label="贴纸"><svg viewBox="0 0 48 48"><use href="#s-${k}"/></svg></button>`).join('')}</div>`)+
+ who.map(([n,q,label])=>`<p class="sub">${label}</p><div class="pick" data-p="${q}" data-name="${esc(n)}">${shuffle(STK).slice(0,3).map(k=>`<button class="stk" data-k="${k}" aria-label="贴纸"><svg viewBox="0 0 48 48"><use href="#s-${k}"/></svg></button>`).join('')}</div>`).join('')+
  `<div class="acts" style="justify-content:center"><button class="pri" id="again">再来一局</button></div>`;
  $('#ovWin').hidden=false}
 function newGame(){states[mode]=fresh(mode);hintTok++;render()}
 
 /* stickers & settings */
 function renderWall(){const names=[...new Set(stickers.map(s=>s.n))];
- $('#wall').innerHTML=names.length?names.map(n=>`<div><h3>${esc(n)} · ${stickers.filter(s=>s.n===n).length} 张</h3><div class="grid">${stickers.map((s,i)=>s.n===n?`<span style="transform:rotate(${(i*37%17)-8}deg)"><svg viewBox="0 0 48 48"><use href="#s-${esc(s.k)}"/></svg></span>`:'').join('')}</div></div>`).join(''):'<p class="sub">赢一局，就能挑一张贴纸贴在这里。</p>'}
+ $('#wall').innerHTML=names.length?names.map(n=>`<div><h3>${esc(n)} · ${stickers.filter(s=>s.n===n).length} 张</h3><div class="grid">${stickers.map((s,i)=>s.n===n?`<span style="transform:rotate(${(i*37%17)-8}deg)"><svg viewBox="0 0 48 48"><use href="#s-${esc(s.k)}"/></svg></span>`:'').join('')}</div></div>`).join(''):'<p class="sub">玩完一局，就能挑一张贴纸贴在这里。</p>'}
 function renderSet(){[0,1].forEach(p=>{$('#n'+p).value=cfg.names[p];
   $(`.sw[data-p="${p}"]`).innerHTML=COLORS.map((c,i)=>`<button style="--c:${c[0]}" data-c="${i}" aria-label="颜色 ${i+1}" aria-pressed="${cfg.colors[p]===i}"${cfg.colors[1-p]===i?' disabled':''}></button>`).join('')});
  const seg=(id,v)=>$$(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
- seg('segPiece',cfg.piece);seg('segPer',cfg.per);seg('segLen',cfg.len);seg('segNeed',cfg.need);seg('segHint',cfg.hint?1:0)}
+ seg('segPlay',cfg.play);seg('segPiece',cfg.piece);seg('segPer',cfg.per);seg('segLen',cfg.len);seg('segNeed',cfg.need);seg('segHint',cfg.hint?1:0)}
 
 /* events */
 $('#board').addEventListener('click',e=>{const S=cur();
@@ -375,7 +428,7 @@ $('#board').addEventListener('click',e=>{const S=cur();
  else{const c=e.target.closest('.cell');if(c)tapFour(+c.dataset.i,c)}});
 $('#roll').onclick=roll;
 $('#dice').onclick=()=>{const S=cur();S.wait?countHint():roll()};
-$$('.tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;store.set('mode',mode);if(!states[mode])states[mode]=fresh(mode);hintTok++;render()});
+$$('.tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;store.set('mode',mode);if(!states[mode])states[mode]=fresh(mode);hintTok++;render();const S=cur();if(S.monPending){S.monPending=false;monsterFour(S)}});
 $('#tMode').onclick=()=>{tAll=!tAll;renderBars(cur())};
 let armed=0;$('#restart').onclick=e=>{const b=e.currentTarget;if(armed){clearTimeout(armed);armed=0;b.textContent='重新开始';b.classList.remove('warn');newGame();return}
  b.textContent='再点一下，重新开始';b.classList.add('warn');armed=setTimeout(()=>{armed=0;b.textContent='重新开始';b.classList.remove('warn')},3000)};
@@ -383,27 +436,32 @@ const sndLabel=()=>$('#snd').textContent=cfg.sound?'声音开':'声音关';
 $('#snd').onclick=()=>{cfg.sound=!cfg.sound;saveCfg();sndLabel();if(cfg.sound)sfx.pop();else try{speechSynthesis.cancel()}catch(e){}};
 $('#stkBtn').onclick=()=>{renderWall();$('#ovStk').hidden=false};
 $('#setBtn').onclick=()=>{renderSet();$('#ovSet').hidden=false};
-$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&o.id!=='ovWin'||e.target.closest('[data-close]'))o.hidden=true}));
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&o.id!=='ovWin'&&o.id!=='ovHi'||e.target.closest('[data-close]'))o.hidden=true}));
 $('#ovWin').addEventListener('click',e=>{
  const s=e.target.closest('.stk');
  if(s&&!s.parentNode.dataset.done){const box=s.parentNode;box.dataset.done=1;const p=+box.dataset.p;
-  stickers.push({k:s.dataset.k,n:nm(p),d:new Date().toLocaleDateString('zh-CN')});store.set('stickers',stickers);
+  stickers.push({k:s.dataset.k,n:box.dataset.name,d:new Date().toLocaleDateString('zh-CN')});store.set('stickers',stickers);
   box.querySelectorAll('.stk').forEach(x=>x.classList.add(x===s?'got':'gone'));sfx.good();sparkle(s,p);
-  box.previousElementSibling.textContent='贴到贴纸墙上啦'}
+  box.previousElementSibling.textContent=`${box.dataset.name}的贴纸贴好啦`}
  if(e.target.closest('#again')){$('#ovWin').hidden=true;newGame()}});
 [0,1].forEach(p=>{$('#n'+p).addEventListener('input',e=>{cfg.names[p]=e.target.value.trim().slice(0,6);saveCfg();renderWho(cur())});
  $(`.sw[data-p="${p}"]`).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cfg.colors[p]=+b.dataset.c;saveCfg();renderSet();render()})});
 $('#segPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.per=+b.dataset.v;saveCfg();renderSet();const S=states.race;if(S&&S.phase==='pick'&&!S.own.some(o=>o>=0)){states.race=fresh('race');if(mode==='race')render()}};
 $('#segLen').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.len=+b.dataset.v;saveCfg();renderSet();const S=states.race;if(S&&S.phase==='pick'&&!S.own.some(o=>o>=0)){states.race=fresh('race');if(mode==='race')render()}};
+$('#segPlay').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.play=b.dataset.v;saveCfg();renderSet();states.race=fresh('race');states.four=fresh('four');hintTok++;render()};
 $('#segPiece').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.piece=b.dataset.v;saveCfg();renderSet();const S=states.race;if(S&&S.phase==='pick')S.msg=S.own.some(o=>o>=0)?`${nm(S.pick)}，选${PN()}`:`${nm(0)}，先选${PN()}`;render()};
 $('#segNeed').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.need=+b.dataset.v;saveCfg();renderSet();const S=states.four;if(S&&!S.cells.some(c=>c.o>=0)){states.four=fresh('four');if(mode==='four')render()}};
 $('#segHint').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.hint=b.dataset.v==='1';saveCfg();renderSet();render()};
 $('#clearT').onclick=()=>{allT=Array(13).fill(0);store.set('tally',allT);renderBars(cur())};
 $('#newG').onclick=()=>{$('#ovSet').hidden=true;newGame()};
-addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key===' '||e.key==='Enter'){if(!e.target.closest('button')){e.preventDefault();roll()}}if(e.key==='Escape')$$('.ov').forEach(o=>{if(o.id!=='ovWin')o.hidden=true})});
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key===' '||e.key==='Enter'){if(!e.target.closest('button')){e.preventDefault();roll()}}if(e.key==='Escape')$$('.ov').forEach(o=>{if(o.id!=='ovWin'&&o.id!=='ovHi')o.hidden=true})});
 
 if(mode!=='race'&&mode!=='four')mode='race';
+$('#hiWho').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#hi1').value=b.dataset.v;$$('#hiWho button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('#hiGo').onclick=()=>{cfg.names=[$('#hi0').value.trim().slice(0,6)||'宝贝',$('#hi1').value.trim().slice(0,6)||'妈妈'];cfg.named=true;saveCfg();
+ $('#ovHi').hidden=true;states.race=fresh('race');states.four=fresh('four');sfx.pop();render()};
 states[mode]=fresh(mode);sndLabel();render();
+if(!cfg.named)$('#ovHi').hidden=false;
 }
 </script>
 </body>
