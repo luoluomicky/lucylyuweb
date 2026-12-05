@@ -88,6 +88,7 @@ h1 svg{width:34px;height:34px}
 .bars div{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:3px}
 .bars span{align-self:end;width:100%;max-width:18px;border-radius:5px 5px 2px 2px;background:var(--sage);transition:height .4s}
 .bars em{font-style:normal;font-size:13px;color:var(--soft)}
+.bars.later{display:grid;place-items:center;height:96px;text-align:center;color:var(--soft);font-size:15px;line-height:1.6}
 .ghost{border:2px solid var(--line);background:none;border-radius:16px;min-height:44px;font-size:15px;color:var(--soft)}
 .ghost.warn{border-color:#ef6f53;color:#ef6f53}
 /* overlays */
@@ -243,6 +244,7 @@ h1 svg{width:34px;height:34px}
  <div class="field"><label>连成一线：连几颗算赢</label><div class="seg" id="segNeed"><button data-v="3">3 颗</button><button data-v="4">4 颗（和书上一样）</button></div></div>
  <div class="field"><label>提示</label><div class="seg" id="segHint"><button data-v="0">关</button><button data-v="1">开</button></div><small>开：摇完骰子，对的那一行、能放的格子会亮起来。关着的时候，答错了会一起数点点。</small></div>
  <small class="sub">棋子数量、赛道和连几颗，从下一局开始生效。</small>
+ <small class="sub ver">版本 v0.4</small>
  <div class="acts"><button class="ghost" id="clearT">清空骰子记录</button><button class="ghost" id="newG">重新开始这一局</button><button class="pri" data-close>好了</button></div>
 </div></div>
 <canvas id="fx"></canvas>
@@ -330,7 +332,9 @@ function renderFour(S){const t=sum(S);
 function renderWho(S){const act=S.m==='race'&&S.phase==='pick'?S.pick:S.turn;$('#who').classList.toggle('three',S.team);
  $('#who').innerHTML=(S.team?[0,1,2]:[0,1]).map(p=>`<div class="chip${p===act&&!S.over?' on':''}" style="${vars(p)}">${ponySVG(p)}<b>${esc(nm(p))}</b></div>`).join('')}
 const barsHTML=(arr,from)=>{const mx=Math.max(1,...arr.slice(from));return `<div class="bars" style="--k:${13-from}">${arr.slice(from).map((v,i)=>`<div title="${i+from}：${v} 次"><span style="height:${v?Math.max(6,v/mx*100):0}%"></span><em>${i+from}</em></div>`).join('')}</div>`};
-function renderBars(S){$('#tMode').textContent=tAll?'全部':'这一局';$('#bars').outerHTML=barsHTML(tAll?allT:S.tally,S.m==='race'?1:2).replace('class="bars"','class="bars" id="bars"')}
+function renderBars(S){$('#tMode').textContent=tAll?'全部':'这一局';$('#tMode').hidden=!S.over;
+ if(!S.over){$('#bars').outerHTML=`<div class="bars later" id="bars">这一局打完再看<br>已经摇了 ${S.rolls} 次</div>`;return}
+ $('#bars').outerHTML=barsHTML(tAll?allT:S.tally,S.m==='race'?1:2).replace('class="bars"','class="bars" id="bars"')}
 function renderRoll(S){const b=$('#roll');b.style.setProperty('--pc',pc(S.turn)[0]);b.textContent=S.m==='race'&&S.phase==='pick'?(S.pick===2?'骰子怪在挑':'先选'+PW()):S.turn===2?'骰子怪的回合':'摇骰子';
  b.disabled=S.busy||S.wait||S.over||S.turn===2||(S.m==='race'&&S.phase==='pick')}
 
@@ -411,7 +415,7 @@ function showEnd(S,p,t){
  barsHTML(S.tally,S.m==='race'?1:2)+`<p class="ask">这一局，哪个数字出现得最多？</p>`+
  who.map(([n,q,label])=>`<p class="sub">${label}</p><div class="pick" data-p="${q}" data-name="${esc(n)}">${shuffle(STK).slice(0,3).map(k=>`<button class="stk" data-k="${k}" aria-label="贴纸"><svg viewBox="0 0 48 48"><use href="#s-${k}"/></svg></button>`).join('')}</div>`).join('')+
  `<div class="acts" style="justify-content:center"><button class="pri" id="again">再来一局</button></div>`;
- $('#ovWin').hidden=false}
+ $('#ovWin').hidden=false;if(S===cur())renderBars(S)}
 function newGame(){states[mode]=fresh(mode);hintTok++;render()}
 
 /* stickers & settings */
