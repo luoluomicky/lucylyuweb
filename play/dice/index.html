@@ -57,6 +57,26 @@ h1 svg{width:34px;height:34px}
 .cell.can{border-color:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 35%,transparent)}
 .cell.win{animation:pulse .8s ease-in-out infinite alternate;box-shadow:0 0 0 5px var(--gold),inset 0 -5px 0 rgba(0,0,0,.16)}
 .shake{animation:shake .45s}
+/* ten frame (v0.8) */
+.ten{display:grid;gap:14px;max-width:min(660px,max(380px,calc((100vh - 340px) * 1.1)));margin:0 auto}
+.tf{display:grid;gap:8px;padding:12px 14px;border-radius:22px;background:color-mix(in srgb,var(--c) 8%,transparent);border:3px solid transparent;transition:border-color .25s}
+.tf.ask{border-color:var(--c)}
+.tfh{display:flex;align-items:center;gap:8px;font-size:18px}.tfh svg{width:40px;height:33px}
+.frames{display:flex;gap:14px;align-items:center}
+.frame{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}
+.frame.extra{flex:0 0 36%;border-style:dashed}
+.slot{aspect-ratio:1;border-right:2px solid var(--line);border-bottom:2px solid var(--line);display:grid;place-items:center;transition:background .2s}
+.slot:nth-child(5n){border-right:0}.slot:nth-child(n+6){border-bottom:0}
+.slot i{width:66%;aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.16);transform:scale(0);transition:transform .2s}
+.slot.on i{transform:scale(1)}
+.slot.new i{animation:drop .34s ease-out var(--d) both}
+.slot.lit{background:color-mix(in srgb,var(--gold) 40%,transparent)}
+.pad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;transition:opacity .25s}
+.pad p{grid-column:1/-1;margin:0 0 2px;text-align:center;font-size:20px;font-weight:600}
+.pad button{aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:var(--card);font:700 clamp(20px,2.8vw,30px) Outfit,-apple-system,sans-serif;padding:0}
+.pad.off{opacity:.4}.pad.off button{cursor:default}
+.pad button.can{border-color:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 35%,transparent)}
+.dice.one #d1,.dice.one .plus{display:none}
 /* side */
 .who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .who.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.who.three .chip{padding:5px 3px;gap:3px;justify-content:center}.who.three .chip svg{width:26px;height:21px}.who.three .chip b{font-size:14px;overflow:visible}
@@ -94,7 +114,7 @@ h1 svg{width:34px;height:34px}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(18,30,20,.42);backdrop-filter:blur(3px)}
 .ov[hidden]{display:none}
-.sheet{width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:28px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:grid;gap:16px;text-align:center}
+.sheet{width:min(520px,100%);max-height:calc(92vh / var(--z,1));overflow:auto;background:var(--card);border-radius:28px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:grid;gap:16px;text-align:center}
 .sheet h2{margin:0;font-size:32px;line-height:1.05}
 .sheet p{margin:0}
 .hero{width:150px;height:122px;margin:0 auto;animation:bounce 1s ease-in-out infinite alternate}
@@ -110,6 +130,7 @@ h1 svg{width:34px;height:34px}
 .field{display:grid;gap:8px}
 .field label{font-weight:600}
 .field small{color:var(--soft);font-size:13px}
+.field textarea{font:13px/1.45 ui-monospace,Menlo,monospace;border-radius:14px;border:2px solid var(--line);background:none;color:var(--ink);padding:10px 12px;resize:vertical;word-break:break-all}
 .field input{font-size:16px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:none;color:var(--ink);padding:0 14px}
 .sw{display:flex;gap:10px}
 .sw button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;background:var(--c);box-shadow:inset 0 0 0 3px var(--card)}
@@ -124,8 +145,11 @@ h1 svg{width:34px;height:34px}
 .wall h3{margin:0 0 6px;font-size:17px}
 .wall .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
 .wall .grid span{aspect-ratio:1;padding:9px;border-radius:18px;background:light-dark(#fff,#26322a);box-shadow:0 3px 10px rgba(0,0,0,.1)}
+/* v0.8 大屏放大：只放大内容和弹窗，彩带画布不缩放（坐标仍是屏幕像素） */
+.top,.wrap,.sheet{zoom:var(--z,1)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 @keyframes hop{40%{transform:translateY(-38%)}}
+@keyframes drop{0%{transform:translateY(-26px) scale(0)}70%{transform:translateY(3px) scale(1.08)}100%{transform:none}}
 @keyframes pulse{to{transform:scale(1.1)}}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 @keyframes tumble{0%{transform:rotate(0)}25%{transform:translateY(-18px) rotate(-30deg)}55%{transform:translateY(-4px) rotate(20deg)}80%{transform:rotate(-6deg)}}
@@ -201,12 +225,36 @@ h1 svg{width:34px;height:34px}
   <symbol id="s-sun" viewBox="0 0 48 48"><path d="M24 3v7M24 38v7M3 24h7M38 24h7M9 9l5 5M34 34l5 5M39 9l-5 5M14 34l-5 5" stroke="#f0a828" stroke-width="3.6" stroke-linecap="round"/><circle cx="24" cy="24" r="10.5" fill="#f5c542"/></symbol>
   <symbol id="s-cloud" viewBox="0 0 48 48"><path d="M14 37a9 9 0 0 1-.5-18A11.5 11.5 0 0 1 35 16.5 10.3 10.3 0 0 1 34.5 37z" fill="#9cc7e8"/></symbol>
   <symbol id="s-pony" viewBox="0 0 48 48"><g style="--c:#ef6f53;--m:#b8462f"><use href="#pony" x="0" y="5" width="48" height="39"/></g></symbol>
+  <symbol id="s-rabbit" viewBox="0 0 48 48"><path fill="#c4b2e7" d="M13 23C9 17 7 5 11 4c5-2 10 9 11 15l5-1C27 11 30 2 34 3c5 1 4 12 0 19 5 3 7 7 6 12-1 7-8 10-17 10S7 40 7 33c0-4 2-8 6-10Z"/><path d="M13 9q3 4 4 9m15-9-2 9" fill="none" stroke="#f5d0de" stroke-width="3" stroke-linecap="round"/><g fill="#584863"><circle cx="17" cy="30" r="1.8"/><circle cx="30" cy="30" r="1.8"/></g><path fill="#da8198" d="M21 33q2.5-2 5 0-.5 2-2.5 3Q21.5 35 21 33Z"/></symbol>
+  <symbol id="s-whale" viewBox="0 0 48 48"><path d="M18 12q0-5-4-6m5 5q2-5 5-5" fill="none" stroke="#8dc9dc" stroke-width="2.8" stroke-linecap="round"/><path fill="#80b5db" d="M4 26c0-8 6-13 14-13 8 0 13 5 14 12 2 0 4-1 5-3-2-2-2-5-1-8 4 1 6 3 6 6 2-2 4-2 5-2 0 5-3 9-8 10-2 8-10 13-19 13C10 41 4 35 4 26Z"/><path fill="#5396c0" d="M19 29q4 0 8-3 0 7-5 8-3 0-3-5Z"/><circle cx="12" cy="25" r="1.7" fill="#405771"/></symbol>
+  <symbol id="s-turtle" viewBox="0 0 48 48"><g fill="#75b89f"><ellipse cx="12" cy="35" rx="3.2" ry="5"/><ellipse cx="29" cy="35" rx="3.2" ry="5"/><path d="m9 31-7-5q-1 7 7 8Zm20 1 6-9c0-5 4-8 8-7 5 2 5 9 1 12-2 2-5 2-7 2l-4 5Z"/></g><path fill="#84b96f" d="M5 31c1-12 6-18 15-18 10 0 15 8 16 18q-13 7-31 0Z"/><path fill="#b3d38c" d="m15 22 4-5 6 1 3 6-6 4-6-2Z"/><path d="M6 31q15 5 29 0" fill="none" stroke="#548e73" stroke-width="3.2" stroke-linecap="round"/><circle cx="42" cy="21" r="1.4" fill="#455b53"/></symbol>
+  <symbol id="s-ladybug" viewBox="0 0 48 48"><g transform="rotate(24 24 24)"><path d="m19 10-3-5m13 5 3-5M10 22l-4-2m4 11-4 2m32-11 4-2m-4 11 4 2" fill="none" stroke="#675567" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="13" r="8" fill="#604f65"/><ellipse cx="24" cy="28" rx="15" ry="16" fill="#ef867f"/><path d="M24 13v30" stroke="#aa5d68" stroke-width="2"/><g fill="#645365"><circle cx="17" cy="22" r="3.1"/><circle cx="31" cy="22" r="3.1"/><circle cx="16" cy="32" r="2.5"/><circle cx="32" cy="32" r="2.5"/></g></g></symbol>
+  <symbol id="s-fox" viewBox="0 0 48 48"><path fill="#e9a064" d="M6 25 5 6q0-2 2-1l12 9q5-2 10 0l12-9q2-1 2 1l-1 19 3 3c-6 7-13 10-21 15-8-5-15-8-21-15Z"/><path fill="#bc705b" d="m9 10 7 6-6 4Zm30 0-7 6 6 4Z"/><path fill="#ffdfad" d="M4 28q13-3 20 10 7-13 20-10-8 9-20 15Q11 36 4 28Z"/><g fill="#634c50"><circle cx="16.5" cy="25" r="1.7"/><circle cx="31.5" cy="25" r="1.7"/><path d="M20.5 36q3.5-2 7 0-.5 3-3.5 4-3-1-3.5-4Z"/></g></symbol>
+  <symbol id="s-duck" viewBox="0 0 48 48"><path fill="#e99b5d" d="m34 17 11 2q0 5-12 6Z"/><path fill="#f3c65e" d="M4 23q5 3 11 1 4-2 8-1c-3-4-4-8-2-12 3-6 11-7 15-2 4 5 3 10-1 14 4 6 3 12-2 16s-16 4-22-1Q4 33 4 23Z"/><path fill="#e9aa49" d="M12 28q6 2 13-1 1 6-4 8-6 1-9-7Z"/><circle cx="32" cy="15" r="1.8" fill="#634e51"/></symbol>
+  <symbol id="s-strawberry" viewBox="0 0 48 48"><path fill="#ed8494" d="M6 21c0-8 8-12 18-9 10-3 18 1 18 9 0 10-13 23-18 23S6 31 6 21Z"/><path fill="#76ad83" d="M23 11q-1-5 3-8l3 2q-4 2-4 6 7-4 13-1l-8 5 3 5-9-4-6 5 1-7-9-2q6-5 13-1Z"/><path d="m13 22 1 2m10-3v2m10-2-1 2m-14 5 1 2m9-2-1 2m-4 5v2" fill="none" stroke="#ffe5b5" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="s-cherries" viewBox="0 0 48 48"><path d="M13 30Q14 17 27 8q0 12 7 22" fill="none" stroke="#759768" stroke-width="2.9" stroke-linecap="round"/><path fill="#87ba88" d="M26 9q5-10 17-5-4 10-17 5Z"/><circle cx="13" cy="32" r="9.5" fill="#ec8497"/><circle cx="34" cy="34" r="9.5" fill="#d97087"/><path d="M8 30q1-3 4-3m17 5q1-3 4-3" fill="none" stroke="#ffd3d7" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="s-pear" viewBox="0 0 48 48"><path d="M23 14q0-7 4-11" fill="none" stroke="#967657" stroke-width="3.2" stroke-linecap="round"/><path d="M26 9q5-9 14-5-3 8-14 5Z" fill="#7cae79"/><path fill="#b8cc78" d="M24 10c7 0 7 8 10 13 2 3 7 7 6 12-1 7-9 10-16 10S9 42 8 35c-1-5 4-9 6-12 3-5 3-13 10-13Z"/><path d="M14 33q0-3 3-6" fill="none" stroke="#e6edaf" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="s-watermelon" viewBox="0 0 48 48"><g transform="rotate(-12 24 25)"><path fill="#7db699" d="M3 15h42c0 15-9 26-21 26S3 30 3 15Z"/><path fill="#d1e4a6" d="M5 15h38c-1 13-9 22-19 22S6 28 5 15Z"/><path fill="#ee8b95" d="M7 15h34c-1 10-8 19-17 19S8 25 7 15Z"/><path d="m15 20 1.2 2m8-2v2.5m8-2.5-1.2 2m-7 5v1" stroke="#805968" stroke-width="2.6" stroke-linecap="round"/></g></symbol>
+  <symbol id="s-lemon" viewBox="0 0 48 48"><path fill="#86b993" d="M32 14q-1-11 11-11 0 11-11 11Z"/><path fill="#f4ce66" d="M5 33c-1-10 9-21 18-23 4-1 7 0 10 0 3-2 6-2 8 0s1 5 0 7c1 8-7 19-16 22-5 2-9 1-13 0-6 4-11 0-7-6Z"/><path d="M12 26q3-7 10-10" fill="none" stroke="#ffebaa" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="s-grapes" viewBox="0 0 48 48"><path d="M25 15q-1-7 4-12" fill="none" stroke="#94755f" stroke-width="3" stroke-linecap="round"/><path fill="#81b795" d="M25 11Q17 0 7 6q3 10 18 5Z"/><g fill="#ab93d3"><circle cx="15" cy="19" r="7.2"/><circle cx="31" cy="18" r="7.2"/><circle cx="23" cy="38" r="6.7"/></g><g fill="#bc9fdd"><circle cx="16" cy="29" r="7.3"/><circle cx="30" cy="28" r="7.3"/></g><circle cx="23" cy="19" r="7.5" fill="#cbb0e5"/></symbol>
+  <symbol id="s-tulip" viewBox="0 0 48 48"><path d="M24 24v18" stroke="#78a888" stroke-width="3.5" stroke-linecap="round"/><path fill="#83b99b" d="M24 43Q9 43 7 29q14 0 17 14Zm0-3q1-13 16-17-1 14-16 17Z"/><path fill="#d87896" d="M13 15q4-8 11-13 7 6 11 13l-10 9Z"/><path fill="#efa0b4" d="M9 7q8 2 15 11 6-9 15-11v7c0 10-6 16-15 16S9 24 9 14Z"/></symbol>
+  <symbol id="s-mushroom" viewBox="0 0 48 48"><path fill="#e1c39c" d="M18 25h12l2 13q1 6-8 6t-8-6Z"/><path fill="#eb917c" d="M3 24C5 15 13 5 24 5s19 10 21 19q1 4-5 4H8q-6 0-5-4Z"/><g fill="#ffe5bf"><ellipse cx="15" cy="18" rx="3.4" ry="2.9"/><circle cx="26" cy="12" r="3"/><circle cx="34" cy="21" r="2.6"/></g></symbol>
+  <symbol id="s-cactus" viewBox="0 0 48 48"><path d="M24 32V9m-1 15h-5q-6 0-6-6v-4m13 14h6q6 0 6-6v-5" fill="none" stroke="#7fb59e" stroke-width="7.5" stroke-linecap="round"/><path d="M24 13v9" stroke="#b0d4a8" stroke-width="2.5" stroke-linecap="round"/><path fill="#db9784" d="M12 32h24l-3 10q-.4 2-3 2H18q-2.6 0-3-2Z"/><rect x="10" y="30" width="28" height="6" rx="2" fill="#edb399"/></symbol>
+  <symbol id="s-butterfly" viewBox="0 0 48 48"><path d="M23 18q-1-7-5-10m7 10q1-7 5-10" fill="none" stroke="#806580" stroke-width="2.4" stroke-linecap="round"/><path fill="#c9a6dd" d="M24 26C17 23 5 23 7 34s12 11 17-2c5 13 15 13 17 2s-10-11-17-8Z"/><path fill="#eea2b8" d="M24 24C20 14 10 5 5 9c-6 6 1 22 17 20h4C42 31 49 15 43 9c-5-4-15 5-19 15Z"/><g fill="#ffdbba"><circle cx="12" cy="17" r="3.6"/><circle cx="36" cy="17" r="3.6"/></g><rect x="21.8" y="16" width="4.4" height="20" rx="2.2" fill="#826882"/></symbol>
+  <symbol id="s-acorn" viewBox="0 0 48 48"><g transform="rotate(17 24 24)"><path d="M24 14q-2-6 2-11" fill="none" stroke="#936d5b" stroke-width="3.7" stroke-linecap="round"/><path fill="#e3b07c" d="M10 22h28q1 13-9 18l-5 4-5-4Q9 35 10 22Z"/><path fill="#ab806b" d="M6 22c0-7 7-12 18-12s18 5 18 12q0 3-4 3H10q-4 0-4-3Z"/><path d="m16 17 2 2m6-4 2 2m6 1 2 2" stroke="#d3a58a" stroke-width="2.2" stroke-linecap="round"/></g></symbol>
+  <symbol id="s-carrot" viewBox="0 0 48 48"><path d="m30 17 7-11m-6 11-1-10m2 11 11-5" fill="none" stroke="#7eb38c" stroke-width="4.5" stroke-linecap="round"/><path fill="#eca064" d="M34 15c5 5 2 10-3 14C24 35 9 44 6 43c-2-2 5-18 11-25 5-7 11-9 17-3Z"/><path d="m19 18 4 3m3 6 3 2m-15 0 3 2" fill="none" stroke="#cc8055" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="s-sailboat" viewBox="0 0 48 48"><path d="M25 5v29" stroke="#a9846e" stroke-width="2.5" stroke-linecap="round"/><path fill="#a3c7e4" d="M22 7v22H5q8-9 17-22Z"/><path fill="#f3c66e" d="M28 11q8 7 14 18H28Z"/><path fill="#dc8e80" d="M3 32h42l-7 8q-1 2-4 2H15q-3 0-5-2Z"/><path fill="#edac97" d="M3 32h42l-3 3H6Z"/></symbol>
+  <symbol id="s-kite" viewBox="0 0 48 48"><path d="M22 31q-1 8 6 8c5 0 5-5 9-3q3 1 2 6" fill="none" stroke="#a387a5" stroke-width="2.3" stroke-linecap="round"/><path fill="#aa9bd5" d="m20 3 17 10-15 21L5 16Z"/><path fill="#eaa0b3" d="m20 3 1 12-16 1Z"/><path fill="#f3c769" d="m21 15 16-2-15 21Z"/><path fill="#85bcb4" d="m20 3 17 10-16 2Z"/><path fill="#e89ab2" d="m26 35 4 3 4-2-1 7-4-3-4 2Z"/></symbol>
+  <symbol id="s-icecream" viewBox="0 0 48 48"><path fill="#e2aa72" d="M12 23h24L26 43q-2 4-4 0Z"/><path d="m17 27 10 10m4-10-10 10" fill="none" stroke="#c88e66" stroke-width="2.1"/><path fill="#efabbf" d="M10 18c0-8 6-14 14-14s14 6 14 14c5 5 1 11-4 9q-2-1-3-3-2 5-7 5t-7-5q-2 5-6 3c-4-1-5-6-1-9Z"/><path d="M16 15q1-4 5-5" fill="none" stroke="#ffdae2" stroke-width="3.1" stroke-linecap="round"/></symbol>
+  <symbol id="s-drum" viewBox="0 0 48 48"><path d="m8 4 18 10m14-9-17 9" fill="none" stroke="#af876b" stroke-width="2.7" stroke-linecap="round"/><g fill="#c99a72"><circle cx="26" cy="14" r="2.6"/><circle cx="23" cy="14" r="2.6"/></g><path fill="#89bcbf" d="M6 20h36v16c0 9-36 9-36 0Z"/><path d="m9 23 5 14 9-12 8 13 8-15" fill="none" stroke="#ffe1a4" stroke-width="2.6" stroke-linejoin="round"/><path d="M6 35q17 9 36 0v3c-3 8-32 8-36 0Z" fill="#d99281"/><ellipse cx="24" cy="20" rx="18" ry="5.5" fill="#d99281"/><ellipse cx="24" cy="18.5" rx="17.8" ry="4.5" fill="#f4dbb4"/></symbol>
+  <symbol id="s-umbrella" viewBox="0 0 48 48"><g transform="rotate(12 24 24)"><path d="M24 4v33c0 8-10 8-10 1" fill="none" stroke="#977a76" stroke-width="3.1" stroke-linecap="round"/><path fill="#e995aa" d="M3 25C5 14 13 7 24 7s19 7 21 18q-6-5-13 0-8-5-16 0-7-5-13 0Z"/><path fill="#f3b7c4" d="M16 25q1-12 8-18 7 6 8 18-8-5-16 0Z"/></g></symbol>
+  <symbol id="s-gift" viewBox="0 0 48 48"><path d="M24 17c-9-1-15-3-15-8 0-6 11-7 15 8Zm0 0c9-1 15-3 15-8 0-6-11-7-15 8Z" fill="none" stroke="#dda35a" stroke-width="3.7" stroke-linejoin="round"/><rect x="8" y="20" width="32" height="23" rx="3" fill="#b6a3db"/><rect x="5" y="16" width="38" height="9" rx="2.4" fill="#cbb6e7"/><path fill="#f2c46d" d="M21 16h6v27h-6Z"/></symbol>
  </defs>
 </svg>
 
 <header class="top">
  <h1><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="7" width="22" height="22" rx="6" fill="#fffefa" stroke="#37303d" stroke-width="1.6" transform="rotate(-10 14 18)"/><g fill="#37303d" transform="rotate(-10 14 18)"><circle cx="9" cy="13" r="2"/><circle cx="14" cy="18" r="2"/><circle cx="19" cy="23" r="2"/></g><rect x="15" y="2" width="16" height="16" rx="4.5" fill="#f5b82e" transform="rotate(14 23 10)"/><g fill="#fff" transform="rotate(14 23 10)"><circle cx="19.5" cy="6.5" r="1.6"/><circle cx="26.5" cy="13.5" r="1.6"/></g></svg>骰子乐园</h1>
- <nav class="tabs" aria-label="选游戏"><button data-m="race">小马赛跑</button><button data-m="four">连成一线</button></nav>
+ <nav class="tabs" aria-label="选游戏"><button data-m="race">小马赛跑</button><button data-m="four">连成一线</button><button data-m="ten">装满十格</button></nav>
  <div class="tools"><button id="snd">声音开</button><button id="stkBtn">贴纸墙</button><button id="setBtn">设置</button></div>
 </header>
 
@@ -244,8 +292,9 @@ h1 svg{width:34px;height:34px}
  <div class="field"><label>赛跑：赛道</label><div class="seg" id="segLen"><button data-v="3">快一点</button><button data-v="5">中等</button><button data-v="7">和书上一样长</button></div></div>
  <div class="field"><label>连成一线：连几颗算赢</label><div class="seg" id="segNeed"><button data-v="3">3 颗</button><button data-v="4">4 颗（和书上一样）</button></div></div>
  <div class="field"><label>提示</label><div class="seg" id="segHint"><button data-v="0">关</button><button data-v="1">开</button></div><small>开：摇完骰子，对的那一行、能放的格子会亮起来。关着的时候，答错了会一起数点点。</small></div>
+ <div class="field"><label>备份贴纸</label><div class="seg"><button id="bkOut">生成存档码</button><button id="bkIn">用存档码恢复</button></div><textarea id="bkTxt" rows="3" hidden placeholder="把存档码粘贴在这里，再点「用存档码恢复」" spellcheck="false"></textarea><small id="bkMsg">换电脑、换 iPad、清浏览器之前，先生成存档码发给自己（比如微信文件传输助手）。恢复时会和这台设备上的贴纸合并，不会重复。</small></div>
  <small class="sub">棋子数量、赛道和连几颗，从下一局开始生效。</small>
- <small class="sub ver">版本 v0.7</small>
+ <small class="sub ver">版本 v0.8</small>
  <div class="acts"><button class="ghost" id="clearT">清空骰子记录</button><button class="ghost" id="newG">重新开始这一局</button><button class="pri" data-close>好了</button></div>
 </div></div>
 <canvas id="fx"></canvas>
@@ -256,7 +305,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const STAR='12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6';
 const COLORS=[['#ef6f53','#b8462f'],['#4a86c8','#2c5c95'],['#e9a823','#a5710c'],['#9a63b5','#69408a'],['#f28bb0','#c4567f']];
-const STK=['star','moon','heart','flower','rainbow','sun','cloud','pony'];
+const STK=['star','moon','heart','flower','rainbow','sun','cloud','pony','rabbit','whale','turtle','ladybug','fox','duck','strawberry','cherries','pear','watermelon','lemon','grapes','tulip','mushroom','cactus','butterfly','acorn','carrot','sailboat','kite','icecream','drum','umbrella','gift'];  /* v0.8 加 24 张（Codex 画，原稿在 _贴纸/） */
 const store={get(k,d){try{const v=localStorage.getItem('dicepark-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('dicepark-'+k,JSON.stringify(v))}catch(e){}}};
 const had=store.get('cfg',null)!==null;
 const cfg=Object.assign({names:['宝贝','妈妈'],colors:[4,1],per:3,len:3,need:3,piece:'egg',play:'team',lvl:2,hint:false,sound:true},store.get('cfg',{}));
@@ -279,7 +328,8 @@ dice.forEach(d=>d.innerHTML='<i></i>'.repeat(9));
 
 /* sound */
 let ac=null;
-function tone(f,d=.15,type='sine',v=.18,t0=0){if(!cfg.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+t0,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function tone(f,d=.15,type='sine',v=.18,t0=0){if(!cfg.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+t0,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05);live.push(o);o.onended=()=>{live=live.filter(x=>x!==o)}}catch(e){}}
+let live=[];
 const sfx={rattle(){for(let i=0;i<8;i++)tone(150+Math.random()*240,.05,'square',.035,i*.075)},
  pop(){tone(620,.12,'sine',.2);tone(930,.1,'sine',.12,.05)},
  good(){[523,659,784].forEach((f,i)=>tone(f,.25,'triangle',.18,i*.09))},
@@ -289,12 +339,17 @@ const sfx={rattle(){for(let i=0;i<8;i++)tone(150+Math.random()*240,.05,'square',
 let zhVoice=null;  /* 只在本机装了增强／高级中文语音时换；没有就用系统默认（免得挑到 Eddy、Grandpa 这类趣味音或远程语音） */
 function pickVoice(){try{const q=v=>/premium|高级|优质/i.test(v.name)?2:/enhanced|增强|高品质/i.test(v.name)?1:0;
  zhVoice=speechSynthesis.getVoices().filter(v=>/^zh[-_](CN|Hans)/i.test(v.lang)&&v.localService&&q(v)).sort((a,b)=>q(b)-q(a))[0]||null}catch(e){zhVoice=null}}
-function say(t){if(!cfg.sound)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';pickVoice();if(zhVoice)u.voice=zhVoice;u.rate=.95;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{speechSynthesis.cancel()}catch(e){}live.forEach(o=>{try{o.stop()}catch(e){}});live=[]}
+function say(t){if(!cfg.sound||document.hidden)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';pickVoice();if(zhVoice)u.voice=zhVoice;u.rate=.95;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
 
 /* confetti */
 const fx=$('#fx'),ctx=fx.getContext('2d');let parts=[],raf=0;
 function sizeFx(){const r=devicePixelRatio||1;fx.width=innerWidth*r;fx.height=innerHeight*r;ctx.setTransform(r,0,0,r,0,0)}
 sizeFx();addEventListener('resize',sizeFx);
+/* v0.8：电脑大屏按窗口放大，iPad 及以下保持原样 */
+function fitZ(){const de=document.documentElement,w=document.querySelector('.wrap');if(!w)return;const z0=parseFloat(de.style.getPropertyValue('--z'))||1,nb=(w.getBoundingClientRect().bottom+scrollY)/z0-28;
+ let z=Math.min((innerWidth-24)/1260,innerHeight/nb,2);z=z<1.04?1:Math.round(z*100)/100;if(z!==z0)de.style.setProperty('--z',z)}
+addEventListener('resize',fitZ);
 function add(p){parts.push(p);if(!raf)raf=requestAnimationFrame(tick)}
 function burst(x,y,n,cols){if(calm)n=Math.ceil(n/4);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*9;add({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,g:.22,r:6+Math.random()*9,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.3,life:1,fade:.018,s:Math.random()<.35})}}
 function rain(cols){if(calm)return;for(let i=0;i<170;i++)add({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,vx:(Math.random()-.5)*2,vy:1+Math.random()*3,g:.06,r:5+Math.random()*7,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.2,life:1.4,fade:.004,s:Math.random()<.3})}
@@ -303,7 +358,8 @@ function tick(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of parts){
  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);raf=parts.length?requestAnimationFrame(tick):0}
 function sparkle(el,p,n=48){if(!el)return;const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n,[pc(p)[0],'#f5b82e','#ffffff',pc(p)[1]])}
 function cannons(cols){if(calm)return;const H=innerHeight,W=innerWidth;for(let i=0;i<90;i++){const v=12+Math.random()*10;[[0,1],[W,-1]].forEach(([x,d])=>add({x,y:H,vx:d*(3+Math.random()*7),vy:-v,g:.25,r:7+Math.random()*8,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.3,life:1.3,fade:.007,s:Math.random()<.35}))}}
-function cheer(el,p,t){sparkle(el,p);const d=$('#dice');d.classList.remove('yay');void d.offsetWidth;d.classList.add('yay');sparkle(d,p,30);
+function clearFx(){$$('.float').forEach(x=>x.remove());parts=[];clearTimeout(cheer.t);$$('.die').forEach(x=>x.classList.remove('tumble'));$('#dice').classList.remove('yay')}
+function cheer(el,p,t){sparkle(el,p);const d=$('#dice');d.classList.remove('yay');void d.offsetWidth;d.classList.add('yay');clearTimeout(cheer.t);cheer.t=setTimeout(()=>{$$('.die').forEach(x=>x.classList.remove('tumble'));d.classList.remove('yay')},900);sparkle(d,p,30);
  if(!el||calm)return;const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='float';f.textContent=t;f.style.setProperty('--c',pc(p)[0]);f.style.left=r.left+r.width/2+'px';f.style.top=r.top+r.height/2+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1400)}
 
 /* game state */
@@ -311,6 +367,7 @@ const states={};
 function fresh(m){
  const team=cfg.play!=='duel',solo=cfg.play==='solo';
  if(m==='race')return{m,team,solo,hp:0,phase:'pick',own:Array(13).fill(-1),pos:Array(13).fill(0),pick:0,turn:0,dice:null,wait:false,busy:false,tally:Array(13).fill(0),over:false,rolls:0,len:cfg.len,per:cfg.per,msg:solo?`${nm(0)}，选${PN()}`:team?`${nm(0)}，帮我们队选${PN()}`:`${nm(0)}，先选${PN()}`};
+ if(m==='ten')return{m,team,solo,hp:0,fill:[0,0,0],ow:-1,newFrom:-1,anim:false,turn:0,dice:null,wait:false,busy:false,tally:Array(13).fill(0),over:false,rolls:0,msg:`${nm(0)} 摇骰子`};
  const nums=[];for(let t=2;t<=12;t++)for(let k=0;k<6-Math.abs(7-t);k++)nums.push(t);
  return{m,team,solo,hp:0,cells:shuffle(nums).map(n=>({n,o:-1})),turn:0,dice:null,wait:false,busy:false,tally:Array(13).fill(0),over:false,rolls:0,need:cfg.need,line:[],msg:`${nm(0)} 摇骰子`};
 }
@@ -318,14 +375,14 @@ const cur=()=>states[mode];
 function setMsg(t,S=cur()){S.msg=t;if(S===cur())$('#msg').textContent=t}
 const sum=S=>S.dice?S.dice[0]+S.dice[1]:0;
 function face(d,v){[...d.children].forEach((x,i)=>{x.classList.toggle('on',!!v&&FACES[v].includes(i));x.classList.remove('lit')})}
-function clearLit(){$$('.die i.lit').forEach(x=>x.classList.remove('lit'));$('#count').textContent=''}
+function clearLit(){$$('.die i.lit,.slot.lit').forEach(x=>x.classList.remove('lit'));$('#count').textContent=''}
 function setCount(n){const c=$('#count');c.textContent=n;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
 function shake(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 
 /* render */
-function render(){const S=cur();$('.tabs button[data-m=race]').textContent=PW()+'赛跑';$$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
- S.m==='race'?renderRace(S):renderFour(S);renderWho(S);renderBars(S);renderRoll(S);$('#msg').textContent=S.msg;
- if(!S.rolling){face(dice[0],S.dice?S.dice[0]:0);face(dice[1],S.dice?S.dice[1]:0);}$('#count').textContent=S.rolling?'':S.wait?'?':S.busy&&S.dice?S.dice[0]+S.dice[1]:''}
+function render(){requestAnimationFrame(fitZ);const S=cur();$('.tabs button[data-m=race]').textContent=PW()+'赛跑';$$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+ ({race:renderRace,four:renderFour,ten:renderTen})[S.m](S);$('#dice').classList.toggle('one',S.m==='ten');renderWho(S);renderBars(S);renderRoll(S);$('#msg').textContent=S.msg;
+ if(!S.rolling){face(dice[0],S.dice?S.dice[0]:0);face(dice[1],S.dice?S.dice[1]:0);}$('#count').textContent=S.rolling||S.m==='ten'?'':S.wait?'?':S.busy&&S.dice?S.dice[0]+S.dice[1]:''}
 function renderRace(S){const n=S.len+1,t=sum(S);
  $('#board').innerHTML=`<div class="race${S.phase==='pick'?' picking':''}" style="--n:${n}">`+Array.from({length:12},(_,k)=>{const r=k+1,o=S.own[r];
   const cls=['row'];if(o>=0)cls.push('own');if(o>=0&&S.pos[r]>=S.len)cls.push('won');if(cfg.hint&&S.wait&&r===t)cls.push('cue');
@@ -333,10 +390,15 @@ function renderRace(S){const n=S.len+1,t=sum(S);
 function renderFour(S){const t=sum(S);
  $('#board').innerHTML=`<div class="four">${S.cells.map((c,i)=>{const cls=['cell'];if(c.o>=0)cls.push('on');if(cfg.hint&&S.wait&&c.o<0&&c.n===t)cls.push('can');if(S.line.includes(i))cls.push('win');
   return `<button class="${cls.join(' ')}" data-i="${i}" style="${c.o>=0?vars(c.o):''}">${c.n}</button>`}).join('')}</div>`}
+function renderTen(S){const os=S.team||S.solo?[0,2]:[0,1],need=S.ow>=0?10-S.fill[S.ow]:0;
+ const slots=(k,from)=>Array.from({length:10},(_,i)=>`<span class="slot${i<k?' on':''}${i<k&&i>=from?' new':''}" style="--d:${Math.max(0,i-from)*.26}s"><i></i></span>`).join('');
+ $('#board').innerHTML='<div class="ten">'+os.map(o=>{const f=S.fill[o],from=S.anim&&S.ow===o?S.newFrom:99;
+  return `<div class="tf${S.wait&&S.ow===o?' ask':''}" data-o="${o}" style="${vars(o)}"><div class="tfh">${ponySVG(o)}<b>${o===2?'骰子怪':S.team&&!S.solo?'我们':esc(nm(o))}</b></div><div class="frames"><div class="frame">${slots(Math.min(f,10),from)}</div>${f>10?`<div class="frame extra">${slots(f-10,from-10)}</div>`:''}</div></div>`}).join('')+
+  `<div class="pad${S.wait?'':' off'}"><p>${S.wait?(S.ow===2?'骰子怪还差几个装满？':'还差几个装满？'):'摇骰子，把点点装进格子'}</p>${Array.from({length:9},(_,k)=>`<button data-n="${k+1}" class="${cfg.hint&&S.wait&&k+1===need?'can':''}">${k+1}</button>`).join('')}</div></div>`}
 function renderWho(S){const act=S.m==='race'&&S.phase==='pick'?S.pick:S.turn;$('#who').classList.toggle('three',S.team&&!S.solo);
  $('#who').innerHTML=(S.solo?[0,2]:S.team?[0,1,2]:[0,1]).map(p=>`<div class="chip${p===act&&!S.over?' on':''}" style="${vars(p)}">${ponySVG(p)}<b>${esc(nm(p))}</b></div>`).join('')}
 const barsHTML=(arr,from)=>{const mx=Math.max(1,...arr.slice(from));return `<div class="bars" style="--k:${13-from}">${arr.slice(from).map((v,i)=>`<div title="${i+from}：${v} 次"><span style="height:${v?Math.max(6,v/mx*100):0}%"></span><em>${i+from}</em></div>`).join('')}</div>`};
-function renderBars(S){$('#tMode').textContent=tAll?'全部':'这一局';$('#tMode').hidden=!S.over;
+function renderBars(S){$('.tally').hidden=S.m==='ten';if(S.m==='ten')return;$('#tMode').textContent=tAll?'全部':'这一局';$('#tMode').hidden=!S.over;
  if(!S.over){$('#bars').outerHTML=`<div class="bars later" id="bars">这一局打完再看<br>已经摇了 ${S.rolls} 次</div>`;return}
  $('#bars').outerHTML=barsHTML(tAll?allT:S.tally,S.m==='race'?1:2).replace('class="bars"','class="bars" id="bars"')}
 function renderRoll(S){const b=$('#roll');b.style.setProperty('--pc',pc(S.turn)[0]);b.textContent=S.m==='race'&&S.phase==='pick'?(S.pick===2?'骰子怪在挑':'先选'+PW()):S.turn===2?'骰子怪的回合':'摇骰子';
@@ -348,13 +410,15 @@ function next(S){commitT(S);S.busy=false;S.wait=false;
  if(S.team){if(S.turn===2)S.turn=S.hp;else{S.hp=S.solo?0:1-S.turn;S.turn=2}}else if(!S.solo)S.turn=1-S.turn;
  S.msg=S.turn===2?'轮到骰子怪':`${nm(S.turn)} 摇骰子`;if(S===cur())render();
  if(S.turn===2)setTimeout(()=>monsterGo(S),900)}
-const monsterGo=S=>S.m==='four'?monsterFour(S):monsterRace(S);
+const monsterGo=S=>S.m==='four'?monsterFour(S):S.m==='ten'?monsterTen(S):monsterRace(S);
 async function rollDice(S){S.rolling=true;hintTok++;clearLit();sfx.rattle();
- dice.forEach(d=>{d.classList.remove('tumble');void d.offsetWidth;d.classList.add('tumble')});
- for(let i=0;i<8;i++){if(S===cur())dice.forEach(d=>face(d,1+rnd(6)));await sleep(78)}
- const a=1+rnd(6),b=1+rnd(6),t=a+b;S.rolling=false;S.dice=[a,b];S.rolls++;S.tally[t]++;S.pendT=t;
+ const one=S.m==='ten',ds=one?[dice[0]]:dice;
+ ds.forEach(d=>{d.classList.remove('tumble');void d.offsetWidth;d.classList.add('tumble')});
+ for(let i=0;i<8;i++){if(S===cur())ds.forEach(d=>face(d,1+rnd(6)));await sleep(78)}
+ const a=1+rnd(6),b=one?0:1+rnd(6),t=a+b;S.rolling=false;S.dice=[a,b];S.rolls++;if(!one){S.tally[t]++;S.pendT=t}
  if(S===cur()){face(dice[0],a);face(dice[1],b);renderBars(S)}return t}
 async function roll(){const S=cur();if(S.busy||S.wait||S.over||S.turn===2||(S.m==='race'&&S.phase==='pick'))return;
+ if(S.m==='ten'){tenRoll(S);return}
  S.busy=true;renderRoll(S);const t=await rollDice(S);
  S.busy=false;S.wait=true;S.msg=S.m==='race'?'两个骰子加起来\n一共几个点？点那一行':(S.cells.some(c=>c.o>=0)?'两个骰子加起来，一共几个点？\n找到这个数，有人占了也点它':'两个骰子加起来\n一共几个点？找到这个数');
  if(S===cur()){render();if(S.rolls<=2)say('两个骰子加起来，一共几个点？')}}
@@ -364,7 +428,7 @@ async function countHint(){const S=cur();if(!S.wait||!S.dice)return;const tok=++
  await sleep(1200);
  for(let i=0;i<dB.length;i++){if(tok!==hintTok)return;dB[i].classList.add('lit');setCount(A+i+1);sfx.tick(A+i+1);say(String(A+i+1));await sleep(720)}
  if(tok===hintTok)setMsg(`一共 ${A+dB.length} 个点，找到 ${A+dB.length}`,S)}
-function wrong(el){sfx.soft();shake(el);countHint()}
+function wrong(el){sfx.soft();shake(el);cur().m==='ten'?tenHint():countHint()}
 
 async function tapRace(r,el){const S=states.race;if(S.busy||S.over)return;
  if(S.phase==='pick'){if(S.own[r]!==-1||S.pick===2)return;S.own[r]=S.team?0:S.pick;if(S.team)S.hp=S.solo?0:1-S.pick;sfx.pop();
@@ -409,11 +473,32 @@ async function monsterFour(S){if(S.over||S.turn!==2)return;if(S!==cur()){S.monPe
  const free=S.cells.map((c,i)=>c.n===t&&c.o<0?i:-1).filter(i=>i>=0);if(S===cur())setCount(t);
  if(!free.length){setMsg(`骰子怪摇到 ${t}，${t} 都被占满了`,S);await sleep(1800);if(gone())return;next(S);return}
  setMsg(`骰子怪摇到 ${a} 和 ${b}，一共 ${t}`,S);await sleep(1400);if(gone())return;
- const i=bestCell(S,free);S.cells[i].o=2;sfx.pop();if(S===cur()){render();setCount(t);sparkle($(`.cell[data-i="${i}"]`),2,30)}
+ const i=bestCell(S,free);S.cells[i].o=2;if(S===cur()){sfx.pop();render();setCount(t);sparkle($(`.cell[data-i="${i}"]`),2,30)}
  const line=findLine(S);
  if(line){S.over=true;S.line=line;if(S===cur())render();await sleep(900);win(S,2);return}
  if(S.cells.every(x=>x.o>=0)){S.over=true;if(S===cur())render();await sleep(600);commitT(S);showEnd(S,-1);return}
  await sleep(1000);next(S)}
+/* 装满十格 (v0.8)：一个骰子，点点装进自己的十格阵，每次问「还差几个装满」 */
+async function tenRoll(S){S.busy=true;renderRoll(S);const a=await rollDice(S),gone=()=>states.ten!==S;if(gone())return;
+ const o=S.turn===2?2:S.team?0:S.turn,who=o===2?'骰子怪':S.team&&!S.solo?'我们':nm(o);S.ow=o;S.newFrom=S.fill[o];S.fill[o]+=a;S.anim=true;
+ S.msg=`${who}摇到 ${a}，装进格子`;if(S===cur())render();
+ for(let i=0;i<a;i++){await sleep(260);if(gone())return;if(!S.anim)break;if(S===cur())sfx.tick(S.newFrom+i+1)}
+ await sleep(420);if(gone())return;S.anim=false;const f=S.fill[o];
+ if(f>=10){S.over=true;const x=f-10;
+  S.msg=x?`${who}装满啦！\n满一个十，还多 ${x} 个，一共 ${f}`:`${who}正好装满十个！`;if(S===cur()){render();say(x?`装满啦！满一个十，还多${x}个，一共${f}`:'正好装满十个！');cheer($(`.tf[data-o="${o}"] .frame`),o,f)}
+  await sleep(2600);if(gone())return;win(S,o);return}
+ S.busy=false;S.wait=true;S.q=S.msg=o===2?`骰子怪摇到 ${a}，装进它的格子\n它还差几个装满？`:`${a} 个点，装进去啦\n还差几个装满？`;
+ if(S===cur()){render();if(o===2)say('骰子怪还差几个装满？');else if(S.rolls<=2)say('还差几个装满？')}}
+async function monsterTen(S){if(S.over||S.turn!==2||S.wait||S.busy)return;if(S!==cur()){S.monPending=true;return}setMsg('骰子怪摇骰子……',S);await tenRoll(S)}
+async function tapTen(n,el){const S=states.ten;if(S.busy||S.over||!S.wait)return;const need=10-S.fill[S.ow];
+ if(n!==need){wrong(el);return}
+ S.wait=false;S.busy=true;hintTok++;clearLit();sfx.good();say(`对，还差${need}个`);S.msg=`对！还差 ${need} 个就装满`;render();cheer($(`.tf[data-o="${S.ow}"] .frame`),S.ow,need);
+ await sleep(1500);if(states.ten!==S)return;next(S)}
+async function tenHint(){const S=cur();if(S.m!=='ten'||!S.wait)return;const tok=++hintTok;tenHint.on=tok;clearLit();
+ const back=()=>{if(tenHint.on===tok&&S.wait&&S.q){S.msg=S.q;if(S===cur())$('#msg').textContent=S.q}};
+ const em=[...$$(`.tf[data-o="${S.ow}"] .frame:first-child .slot:not(.on)`)];setMsg('一起数一数，空着几格？',S);say('一起数一数，空着几格');await sleep(1300);if(tok!==hintTok)return back();
+ for(let i=0;i<em.length;i++){if(tok!==hintTok)return back();em[i].classList.add('lit');sfx.tick(i+1);say(String(i+1));setMsg(`空着的格子：${i+1}`,S);await sleep(720)}
+ if(tok===hintTok)setMsg(`空着 ${em.length} 格，还差 ${em.length} 个`,S);else back()}
 function lineScore(S,i,p){let s=0;const r0=Math.floor(i/6),c0=i%6;
  for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]])for(let k=0;k<S.need;k++){let ok=true,n=0;
   for(let j=0;j<S.need;j++){const r=r0+dr*(j-k),c=c0+dc*(j-k);if(r<0||r>5||c<0||c>5){ok=false;break}if(j===k)continue;const o=S.cells[r*6+c].o;if(o===p)n++;else if(o>=0){ok=false;break}}
@@ -425,16 +510,16 @@ function bestCell(S,free){if(cfg.lvl<=1)return free[rnd(free.length)];
  return free[sc.indexOf(Math.max(...sc))]}
 function win(S,p,t){commitT(S);if(states[S.m]!==S)return;if(S!==cur()){S.endPending=[p,t];return}sfx.win();say(p===2?'骰子怪这局运气好！':S.team&&!S.solo?'我们赢啦！':`${nm(p)}赢啦！`);const cols=[pc(p)[0],'#f5b82e','#ffffff',pc(p)[1],'#9cc58a'];if(p!==2)cannons(cols);rain(cols);setTimeout(()=>{showEnd(S,p,t);if(S===cur())burst(innerWidth/2,innerHeight*.3,70,cols)},calm?200:2000)}
 let endS=null,endAll=false;
-function showEnd(S,p,t){if(states[S.m]!==S)return;if(S!==cur()){S.endPending=[p,t];return}endS=S;endAll=false;
- const head=p<0?`<h2>平局！</h2><p class="sub">棋盘都放满了</p>`:`${ponySVG(p,'hero')}<h2>${p===2?'骰子怪这局运气好':S.team&&!S.solo?'我们赢啦！':esc(nm(p))+' 赢啦！'}</h2><p class="sub">${S.m==='race'?`${t} 号${p===2?'骰子怪':PW()}第一个跑到星星`:`${S.need} 颗连成了一条线`}</p>`;
+function showEnd(S,p,t){if(states[S.m]!==S)return;if(S!==cur()){S.endPending=[p,t];return}endS=S;endAll=false;$('#ovSet').hidden=true;$('#ovStk').hidden=true;
+ const head=p<0?`<h2>平局！</h2><p class="sub">棋盘都放满了</p>`:`${ponySVG(p,'hero')}<h2>${p===2?'骰子怪这局运气好':S.team&&!S.solo?'我们赢啦！':esc(nm(p))+' 赢啦！'}</h2><p class="sub">${S.m==='race'?`${t} 号${p===2?'骰子怪':PW()}第一个跑到星星`:(S.m==='ten'?`${p===2?'骰子怪':S.team&&!S.solo?'我们':esc(nm(p))}先装满了十格`:`${S.need} 颗连成了一条线`)}</p>`;
  const luck=p<0?'':p===2?'谁赢是骰子说了算，下一局看看它帮谁':S.solo?'骰子今天站在你这边！':S.team?'骰子今天站在我们这边！':'谁先到是骰子说了算';
  const who=S.solo?[[nm(0),0,`${esc(nm(0))}，挑一张贴纸`]]:S.team?[['我们',0,'挑一张贴纸，贴到我们的贴纸墙']]:[0,1].map(q=>[nm(q),q,`${esc(nm(q))}，挑一张贴纸`]);
  $('#winBody').classList.toggle('two',who.length>1);$('#winBody').innerHTML=head+(luck?`<p>${luck}</p>`:'')+
- `<div id="endBars">${barsHTML(S.tally,S.m==='race'?1:2)}</div><p class="ask" id="endAsk">这一局，哪个数字出现得最多？</p><button class="endT" id="endT">看看从第一次玩到现在的记录</button>`+
+ (S.m==='ten'?'':`<div id="endBars">${barsHTML(S.tally,S.m==='race'?1:2)}</div><p class="ask" id="endAsk">这一局，哪个数字出现得最多？</p><button class="endT" id="endT">看看从第一次玩到现在的记录</button>`)+
  who.map(([n,q,label])=>`<p class="sub">${label}</p><div class="pick" data-p="${q}" data-name="${esc(n)}">${shuffle(STK).slice(0,3).map(k=>`<button class="stk" data-k="${k}" aria-label="贴纸"><svg viewBox="0 0 48 48"><use href="#s-${k}"/></svg></button>`).join('')}</div>`).join('')+
  `<div class="acts" style="justify-content:center"><button class="pri" id="again">再来一局</button></div>`;
  $('#ovWin').hidden=false;if(S===cur())renderBars(S)}
-function newGame(){$('#ovWin').hidden=true;states[mode]=fresh(mode);hintTok++;render()}
+function newGame(){hush();clearFx();disarm();$('#ovWin').hidden=true;states[mode]=fresh(mode);hintTok++;render()}
 
 /* stickers & settings */
 function renderWall(){const names=[...new Set(stickers.map(s=>s.n))];
@@ -447,13 +532,15 @@ function renderSet(){const solo=cfg.play==='solo';$('#n1').closest('.field').sty
 /* events */
 $('#board').addEventListener('click',e=>{const S=cur();
  if(S.m==='race'){const row=e.target.closest('.row');if(row)tapRace(+row.dataset.r,row)}
+ else if(S.m==='ten'){const b=e.target.closest('.pad button');if(b)tapTen(+b.dataset.n,b)}
  else{const c=e.target.closest('.cell');if(c)tapFour(+c.dataset.i,c)}});
 $('#roll').onclick=roll;
-$('#dice').onclick=()=>{const S=cur();S.wait?countHint():roll()};
-$$('.tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;store.set('mode',mode);if(!states[mode])states[mode]=fresh(mode);hintTok++;render();const S=cur();if(S.monPending){S.monPending=false;monsterGo(S)}if(S.endPending){const[p,t]=S.endPending;S.endPending=null;showEnd(S,p,t)}});
+$('#dice').onclick=()=>{const S=cur();S.wait?(S.m==='ten'?tenHint():countHint()):roll()};
+$$('.tabs button').forEach(b=>b.onclick=()=>{hush();disarm();clearFx();mode=b.dataset.m;store.set('mode',mode);if(!states[mode])states[mode]=fresh(mode);hintTok++;const S0=cur();if(S0.anim)S0.anim=false;render();const S=cur();if(S.monPending){S.monPending=false;monsterGo(S)}if(S.endPending){const[p,t]=S.endPending;S.endPending=null;showEnd(S,p,t)}});
 $('#tMode').onclick=()=>{tAll=!tAll;renderBars(cur())};
-let armed=0;$('#restart').onclick=e=>{const b=e.currentTarget;if(armed){clearTimeout(armed);armed=0;b.textContent='重新开始';b.classList.remove('warn');newGame();return}
- b.textContent='再点一下，重新开始';b.classList.add('warn');armed=setTimeout(()=>{armed=0;b.textContent='重新开始';b.classList.remove('warn')},3000)};
+let armed=0,armedS=null;const disarm=()=>{clearTimeout(armed);armed=0;armedS=null;const b=$('#restart');b.textContent='重新开始';b.classList.remove('warn')};
+$('#restart').onclick=e=>{const b=e.currentTarget;if(armed&&armedS===cur()){disarm();newGame();return}
+ disarm();armedS=cur();b.textContent='再点一下，重新开始';b.classList.add('warn');armed=setTimeout(disarm,3000)};
 const sndLabel=()=>$('#snd').textContent=cfg.sound?'声音开':'声音关';
 $('#snd').onclick=()=>{cfg.sound=!cfg.sound;saveCfg();sndLabel();if(cfg.sound)sfx.pop();else try{speechSynthesis.cancel()}catch(e){}};
 $('#stkBtn').onclick=()=>{renderWall();$('#ovStk').hidden=false};
@@ -467,26 +554,44 @@ $('#ovWin').addEventListener('click',e=>{
   box.previousElementSibling.textContent=`${box.dataset.name}的贴纸贴好啦`}
  if(e.target.closest('#endT')&&endS){endAll=!endAll;const f=endS.m==='race'?1:2;$('#endBars').innerHTML=barsHTML(endAll?allT:endS.tally,f);
   $('#endAsk').textContent=endAll?`玩了这么多次，哪个数字出现得最多？${endS.m==='race'?'哪个一次都没出现过？':''}`:'这一局，哪个数字出现得最多？';$('#endT').textContent=endAll?'回到这一局':'看看从第一次玩到现在的记录'}
- if(e.target.closest('#again')){$('#ovWin').hidden=true;newGame()}});
+ if(e.target.closest('#again')){$('#ovWin').hidden=true;if(endS===cur())newGame();else render()}});
+const syncInert=()=>{const on=$$('.ov').some(o=>!o.hidden);$('.top').inert=on;$('.wrap').inert=on};
+new MutationObserver(syncInert).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});syncInert();
 [0,1].forEach(p=>{$('#n'+p).addEventListener('input',e=>{cfg.names[p]=e.target.value.trim().slice(0,6);saveCfg();renderWho(cur())});
  $(`.sw[data-p="${p}"]`).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cfg.colors[p]=+b.dataset.c;saveCfg();renderSet();render()})});
 $('#segPer').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.per=+b.dataset.v;saveCfg();renderSet();const S=states.race;if(S&&S.phase==='pick'&&!S.own.some(o=>o>=0)){states.race=fresh('race');if(mode==='race')render()}};
 $('#segLen').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.len=+b.dataset.v;saveCfg();renderSet();const S=states.race;if(S&&S.phase==='pick'&&!S.own.some(o=>o>=0)){states.race=fresh('race');if(mode==='race')render()}};
-$('#segPlay').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#ovWin').hidden=true;cfg.play=b.dataset.v;if(cfg.play!=='solo'&&cfg.colors[0]===cfg.colors[1])cfg.colors[1]=(cfg.colors[0]+1)%COLORS.length;saveCfg();renderSet();states.race=fresh('race');states.four=fresh('four');hintTok++;render()};
+$('#segPlay').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===cfg.play)return;hush();clearFx();disarm();$('#ovWin').hidden=true;cfg.play=b.dataset.v;if(cfg.play!=='solo'&&cfg.colors[0]===cfg.colors[1])cfg.colors[1]=(cfg.colors[0]+1)%COLORS.length;saveCfg();renderSet();states.race=fresh('race');states.four=fresh('four');states.ten=fresh('ten');hintTok++;render()};
 $('#segPiece').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.piece=b.dataset.v;saveCfg();renderSet();const S=states.race;if(S&&S.phase==='pick')S.msg=S.own.some(o=>o>=0)?`${nm(S.pick)}，选${PN()}`:`${nm(0)}，先选${PN()}`;render()};
 $('#segNeed').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.need=+b.dataset.v;saveCfg();renderSet();const S=states.four;if(S&&!S.cells.some(c=>c.o>=0)){states.four=fresh('four');if(mode==='four')render()}};
 $('#segLvl').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.lvl=+b.dataset.v;saveCfg();renderSet()};
 $('#segHint').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.hint=b.dataset.v==='1';saveCfg();renderSet();render()};
+/* v0.8 备份：贴纸＋骰子记录打成存档码，不经任何服务器 */
+const bkMsg=t=>$('#bkMsg').textContent=t;
+$('#bkOut').onclick=()=>{const code='DP1.'+btoa(unescape(encodeURIComponent(JSON.stringify({v:1,s:stickers,t:allT}))));const ta=$('#bkTxt');ta.hidden=false;ta.value=code;ta.select();
+ const ok=()=>bkMsg(`存档码已复制（${stickers.length} 张贴纸）。发到微信文件传输助手存好。`),no=()=>bkMsg('存档码在上面框里，已经选中，长按或 Ctrl+C 复制，发给自己存好。');
+ try{navigator.clipboard.writeText(code).then(ok,no)}catch(e){no()}};
+$('#bkIn').onclick=()=>{const ta=$('#bkTxt'),raw=ta.value.replace(/\s+/g,'');
+ if(ta.hidden||!raw||!raw.startsWith('DP1.')){ta.hidden=false;if(raw&&!raw.startsWith('DP1.'))ta.value='';ta.focus();bkMsg('把存档码粘贴进上面的框，再点一次「用存档码恢复」。');return}
+ let d;try{d=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))))}catch(e){bkMsg('这串存档码读不出来，检查一下是不是复制全了。');return}
+ const ss=Array.isArray(d.s)?d.s.filter(x=>x&&typeof x.k==='string'&&typeof x.n==='string'):[];
+ const have={};stickers.forEach(x=>{const k=JSON.stringify([x.k,x.n,x.d]);have[k]=(have[k]||0)+1});let add=0;
+ ss.forEach(x=>{const k=JSON.stringify([x.k,x.n,x.d]);if(have[k])have[k]--;else{stickers.push({k:x.k,n:x.n,d:String(x.d||'')});add++}});
+ if(Array.isArray(d.t)&&d.t.length===13)allT=allT.map((v,i)=>Math.max(v,+d.t[i]||0));
+ store.set('stickers',stickers);store.set('tally',allT);renderBars(cur());ta.value='';ta.hidden=true;
+ bkMsg(add?`恢复好了：补回 ${add} 张，现在一共 ${stickers.length} 张贴纸。`:`存档里的贴纸这台设备上都有了，一共 ${stickers.length} 张。`)};
 $('#clearT').onclick=()=>{allT=Array(13).fill(0);store.set('tally',allT);renderBars(cur())};
 $('#newG').onclick=()=>{$('#ovSet').hidden=true;newGame()};
-addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key===' '||e.key==='Enter'){if(!e.target.closest('button')){e.preventDefault();roll()}}if(e.key==='Escape')$$('.ov').forEach(o=>{if(o.id!=='ovWin'&&o.id!=='ovHi')o.hidden=true})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key===' '||e.key==='Enter'){if(!e.target.closest('button')&&!$$('.ov').some(o=>!o.hidden)){e.preventDefault();roll()}}if(e.key==='Escape')$$('.ov').forEach(o=>{if(o.id!=='ovWin'&&o.id!=='ovHi')o.hidden=true})});
 
-if(mode!=='race'&&mode!=='four')mode='race';
+if(!['race','four','ten'].includes(mode))mode='race';
 $('#hiWho').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#hi1').value=b.dataset.v;$$('#hiWho button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('#hiGo').onclick=()=>{cfg.names=[$('#hi0').value.trim().slice(0,6)||'宝贝',$('#hi1').value.trim().slice(0,6)||'妈妈'];cfg.named=true;saveCfg();
- $('#ovHi').hidden=true;$('#ovWin').hidden=true;states.race=fresh('race');states.four=fresh('four');sfx.pop();render()};
+$('#hiGo').onclick=()=>{disarm();cfg.names=[$('#hi0').value.trim().slice(0,6)||'宝贝',$('#hi1').value.trim().slice(0,6)||'妈妈'];cfg.named=true;saveCfg();
+ $('#ovHi').hidden=true;$('#ovWin').hidden=true;states.race=fresh('race');states.four=fresh('four');states.ten=fresh('ten');sfx.pop();render()};
 states[mode]=fresh(mode);sndLabel();render();
 if(!cfg.named)$('#ovHi').hidden=false;
+requestAnimationFrame(fitZ);
 }
 </script>
 </body>
