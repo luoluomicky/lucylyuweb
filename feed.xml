@@ -6,7 +6,28 @@
     <description>在身体与商业之间，寻找底层逻辑。</description>
     <language>zh-CN</language>
     <atom:link href="https://lucylyu.life/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <item>
+      <title>一条 41 秒的水下仪器动画，我是怎么用 AI 做出来的 · Lucy Lyu</title>
+      <link>https://lucylyu.life/work/chuhai/30-underwater-animation/</link>
+      <guid isPermaLink="true">https://lucylyu.life/work/chuhai/30-underwater-animation/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+      <description>我本来想做个摆件送客户。摆件还没做出来，船倒是已经在海上跑了一趟，又去了趟湖里。拿这条 41 秒的水下动画，讲讲我怎么让 AI 把图纸变成船模，哪一步先看一张图，哪一步单剪 11 秒。附三轮指令和分镜表。</description>
+    </item>
+    <item>
+      <title>普拉提教练为什么一定要自己练 · Lucy Lyu</title>
+      <link>https://lucylyu.life/pilates/articles/teachers-own-practice/</link>
+      <guid isPermaLink="true">https://lucylyu.life/pilates/articles/teachers-own-practice/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>
+      <description>一位做教练的读者私聊问我，想往专业上走可以从哪儿入手，我们最后绕回一件最基本的事：先自己练。这篇把理由摊开：口令、看出代偿的眼睛、退阶，都是先在自己身上找到过，才给得出。文末留了一个最小版本，每天 20 分钟，明天带课前就能用上。</description>
+    </item>
+    <item>
+      <title>一句Cue的解剖 #011 · 普拉提卷尾骨，尾骨自己几乎不会动</title>
+      <link>https://lucylyu.life/pilates/carousel/cue-011/</link>
+      <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/cue-011/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
+      <description>老师怕你抬腿时腰越拱越高，喊了一句卷尾骨。你照做了，最先感觉到的怎么是屁股？</description>
+    </item>
     <item>
       <title>Return to Life · 2026 年度总结 · Lucy Lyu</title>
       <link>https://lucylyu.life/about/2026/</link>
@@ -27,6 +48,13 @@
       <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/cant-006/</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 +0800</pubDate>
       <description>做 Swan，下巴总抢在胸口前面上去，越想抬高越明显。</description>
+    </item>
+    <item>
+      <title>普拉提的 C curve，圆到后腰了吗</title>
+      <link>https://lucylyu.life/pilates/video/c-curve/</link>
+      <guid isPermaLink="true">https://lucylyu.life/pilates/video/c-curve/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0800</pubDate>
+      <description>第一次在家里的练习环境和大家见面，用家里几件简单的器械，聊聊古典普拉提里比较晦涩的两个词：C curve 和 lower back。</description>
     </item>
     <item>
       <title>上了一节古典普拉提私教，全程没碰核心床 · Lucy Lyu</title>
@@ -68,14 +96,14 @@
       <link>https://lucylyu.life/pilates/articles/what-is-classical-pilates/</link>
       <guid isPermaLink="true">https://lucylyu.life/pilates/articles/what-is-classical-pilates/</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0800</pubDate>
-      <description>其实这个概念我在账号写文初期就写过，可以翻翻我以前写的古典普拉提的商业不可替代性、体系区分和各种器械小八卦。因为写过不少，现在就很少提及，但偶尔和一个粉丝聊天，她说：“大家包括我自己也是这样对经典普拉提没有认知，因为现在市场大部分是四大体系普拉提，很多人叫四大体系是现代普拉提，所以大家好奇经典就来学习，专业人认为它是常识，而像我们对于不了解经典的那就是知识。”（此处马赛克一些商业信息）</description>
+      <description>其实这个概念我在账号写文初期就写过，可以翻翻我以前写的古典普拉提的商业不可替代性、体系区分和各种器械小八卦。因为写过不少，现在就很少提及，但偶尔和一个粉丝聊天，她说：“大家包括我自己也是这样对经典普拉提没有认知，因为现在市场大部分是四大体系普拉提，很多人叫四大体系是现代普拉提，所以大家好奇经典就来学</description>
     </item>
     <item>
       <title>英文站修了三个月，点击翻倍，收录反而少了 · Lucy Lyu</title>
       <link>https://lucylyu.life/work/chuhai/27-seo-three-months/</link>
       <guid isPermaLink="true">https://lucylyu.life/work/chuhai/27-seo-three-months/</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 +0800</pubDate>
-      <description>22期《找到你，不等于到达你》里，我说过一句不太中听的话：在网站这件事上，绝大多数外贸企业只有付费动作，没有免费动作。</description>
+      <description>三个月前说等英文站的数据出来再聊：搜索点击从48次到95次，收录页数下降，还有一条差点漏掉的询盘。</description>
     </item>
     <item>
       <title>做不到的口令 #005 · 普拉提练臀大腿根先酸，先把髋屈对</title>
@@ -188,41 +216,6 @@
       <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/truth-004/</guid>
       <pubDate>Mon, 19 Oct 2026 00:00:00 +0800</pubDate>
       <description>普拉提真相 #004 · 第一次上普拉提体验课，主要都在拉伸，老师说先把身体拉开。压腿、开髋，每周都比上周深一点，看起来也是进步。 8张图版。</description>
-    </item>
-    <item>
-      <title>出海笔记 24 · 改就改呗——AI 拿走的是返工，不是判断</title>
-      <link>https://lucylyu.life/work/chuhai/24-rework-not-judgment/</link>
-      <guid isPermaLink="true">https://lucylyu.life/work/chuhai/24-rework-not-judgment/</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0800</pubDate>
-      <description>出海笔记 24：一单回程的单子，被改了三次，傍晚还接到电话要重新申请。换以前我会烦一个晚上，这次只是：改就改呗。变的不是脾气，是情绪烧的两种燃料——返工和公平账——都被 AI 抽走了。判断留了下来，但也变了样：找材料它能帮，连接还得靠人。</description>
-    </item>
-    <item>
-      <title>普拉提小细节 #013 · 上班坐直很累？普拉提先看你的手放哪</title>
-      <link>https://lucylyu.life/pilates/carousel/detail-013/</link>
-      <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/detail-013/</guid>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0800</pubDate>
-      <description>普拉提小细节 #013 · 上班坐直很累？普拉提先看你的手放哪。坐直这件事，很多人是收着肚子、挺着胸，用力顶起来的。几分钟就累，然后塌下去，或者腿叠上去。我自己留意到，撑不住的那一刻，我的手常常是悬着的：胳膊挂在身体前面，躯干托着累，人往后塌，腿就上来补位。把手肘放回桌上，略往两侧，往下压，腋下那一片使上劲（前锯肌），肩膀别往耳朵走。对我来说，这一压把背托住了，肚子不用再去收。坐直要的是支撑，不是使劲。下次撑不住，先看一眼手。9 张图版完整展示。</description>
-    </item>
-    <item>
-      <title>第 0 步 #004 · 普拉提课尾那个卷下去，背靠墙再做一遍</title>
-      <link>https://lucylyu.life/pilates/carousel/step0-004/</link>
-      <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/step0-004/</guid>
-      <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
-      <description>第 0 步 #004 · 站着往下卷，我以前很不喜欢。老师说重心放前脚掌，一节一节往下，我卷到一半就觉得要倒，腿绷得死紧，一点都不舒畅。后来跟着一节靠墙的课做同一个动作，背贴着墙卷，第一次卷出了「拉开」的感觉，后背一节一节被揭开那种。差别在墙替我托住了一半：离墙卷是一边卷一边站稳，靠墙卷让我先把卷这件事答顺。这篇写的就是这个，为什么靠墙更容易卷下去，骨盆该跟着卷还是整个人坐下去了，还有背驼的人怎么开始。它不需要场地，我现在工作没事就去墙边卷两下。卡片里有两遍对照和三个自查，自查都是看得见摸得到的。毛巾又出现了一次，这回垫在后脑勺和墙之间。逐节卷动卷不顺的，先从墙开始。9 张图版完整展示。</description>
-    </item>
-    <item>
-      <title>普拉提练不上力，先看是没打开还是撑不住</title>
-      <link>https://lucylyu.life/pilates/articles/open-before-strength/</link>
-      <guid isPermaLink="true">https://lucylyu.life/pilates/articles/open-before-strength/</guid>
-      <pubDate>Sat, 10 Oct 2026 00:00:00 +0800</pubDate>
-      <description>下班去上课。老师说收核心、稳住、肩膀别耸。你照做，越用力越僵：Hundred 泵到一半，胸口往前扣、脖子先酸；抬腿的时候，大腿根前面先累，肚子反而找不到。</description>
-    </item>
-    <item>
-      <title>做不到的口令 #003 · 普拉提吸不到后背，差在前面那一步</title>
-      <link>https://lucylyu.life/pilates/carousel/cant-003/</link>
-      <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/cant-003/</guid>
-      <pubDate>Thu, 08 Oct 2026 00:00:00 +0800</pubDate>
-      <description>做不到的口令 #003 · 「吸气，吸到后背」我以前也是往背上使劲，肩膀先起来，背没动静。后来才知道这句是 Joe 自己的呼吸，口令没错，它少说了一步：前面先要被挡住，扩张才会往后走。那一步在卡片里。第九张有一个三个姿势的自测：平躺、俯卧、Scoop，各自把气慢慢呼完再吸一口，比一比哪一次后面更容易有动静。10 张图版完整展示。</description>
     </item>
   </channel>
 </rss>

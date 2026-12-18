@@ -15,6 +15,8 @@ SECTIONS = {
     "pilates-articles": "pilates/articles/*/index.html",
     "chuhai": "work/chuhai/*/index.html",
     "ai": "ai/*/index.html",
+    "year-in-review": "about/[0-9][0-9][0-9][0-9]/index.html",
+    "pilates-video": "pilates/video/*/index.html",
     "carousel": "pilates/carousel/*/index.html",
 }
 LONGFORM = ("pilates-articles", "chuhai", "ai")
@@ -44,6 +46,8 @@ class Page:
         m = re.search(r"<h1[^>]*>(.*?)</h1>", self.html, re.S)
         self.h1 = html.unescape(TAG.sub("", m.group(1)).strip()) if m else self.title
         m = re.search(r'<meta name="description" content="([^"]*)"', self.html)
+        if not m:
+            m = re.search(r'<meta content="([^"]*)" name="description"', self.html)
         self.description = html.unescape(m.group(1)) if m else self._first_paragraph()
 
         m = re.search(r'"datePublished":\s*"([^"]+)"', self.html) or re.search(
