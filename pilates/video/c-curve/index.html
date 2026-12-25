@@ -73,31 +73,14 @@
 <p>你做 C curve 的时候，弯的是哪一段？<a href="/about/#contact">留言告诉我</a>。</p>
 
   </article>
+  <div class="film-notes">
+    <a href="/pilates/video/my-first-year/">看年终口播《普拉提这一年：从核心床到搬回一张稳踏椅》 →</a>
+  </div>
 </main>
 <footer>
   <span class="footer-left">Lucy Lyu</span>
   <span class="footer-right">低熵 · 极简 · 逻辑</span>
 </footer>
-<script>
-  const player = document.querySelector('#practice');
-  const chapters = document.querySelector('.chapters');
-  chapters.hidden = false;
-  chapters.addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    player.currentTime = Number(button.dataset.start);
-    player.play().catch(() => player.focus());
-    player.scrollIntoView({ block: 'nearest' });
-  });
-  player.addEventListener('timeupdate', () => {
-    const position = player.currentTime;
-    const buttons = chapters.querySelectorAll('button');
-    buttons.forEach((button, index) => {
-      const end = buttons[index + 1]?.dataset.start ?? Infinity;
-      const active = position >= button.dataset.start && position < end;
-      button.setAttribute('aria-current', active ? 'true' : 'false');
-    });
-  });
-</script>
+<script src="/assets/js/practice-film.js"></script>
 </body>
 </html>

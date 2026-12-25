@@ -6,7 +6,28 @@
     <description>在身体与商业之间，寻找底层逻辑。</description>
     <language>zh-CN</language>
     <atom:link href="https://lucylyu.life/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0800</lastBuildDate>
+    <item>
+      <title>我用一条 58 秒的视频，给英文官网做了个产品目录 · Lucy Lyu</title>
+      <link>https://lucylyu.life/work/chuhai/31-video-catalog/</link>
+      <guid isPermaLink="true">https://lucylyu.life/work/chuhai/31-video-catalog/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+      <description>「这张图是用你们哪台仪器测出来的？」在展台上，我抽张彩页递给他就行了。换到英文官网，客户的鼠标该往哪儿点？我把四款声呐放进一条 58 秒的视频里，给认得图、叫不出型号的人留了条路。</description>
+    </item>
+    <item>
+      <title>普拉提真相 #016 · 普拉提双脚一起用力，哪条腿在偷懒</title>
+      <link>https://lucylyu.life/pilates/carousel/truth-016/</link>
+      <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/truth-016/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0800</pubDate>
+      <description>凯迪拉克上能做的动作，为什么还要换到一台叫断头台的器械上去练？</description>
+    </item>
+    <item>
+      <title>普拉提这一年：从核心床到搬回一张稳踏椅</title>
+      <link>https://lucylyu.life/pilates/video/my-first-year/</link>
+      <guid isPermaLink="true">https://lucylyu.life/pilates/video/my-first-year/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0800</pubDate>
+      <description>今年一月我第一次躺上核心床，那时候在我眼里，普拉提就是核心床。到了年底，家里多了一张稳踏椅（Wunda Chair）。它很重，翻过来能当沙发，这条年终总结就是坐在上面录的。</description>
+    </item>
     <item>
       <title>一条 41 秒的水下仪器动画，我是怎么用 AI 做出来的 · Lucy Lyu</title>
       <link>https://lucylyu.life/work/chuhai/30-underwater-animation/</link>
@@ -195,27 +216,6 @@
       <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/truth-015/</guid>
       <pubDate>Tue, 27 Oct 2026 00:00:00 +0800</pubDate>
       <description>桌面腿一摆，大腿就酸。先接好，再浮起来；两只手，看看身体在什么时候开始替班。</description>
-    </item>
-    <item>
-      <title>做不到的口令 #004 · 普拉提收不到下腹，差在上面那一步</title>
-      <link>https://lucylyu.life/pilates/carousel/cant-004/</link>
-      <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/cant-004/</guid>
-      <pubDate>Sat, 24 Oct 2026 00:00:00 +0800</pubDate>
-      <description>「收下腹」这句口令是对的。腿抬起来了，这句口令做到了吗？先把上身的位置做好，再看腿能走多远。</description>
-    </item>
-    <item>
-      <title>泡沫轴激活深层核心，普拉提看另一层</title>
-      <link>https://lucylyu.life/pilates/articles/unstable-training/</link>
-      <guid isPermaLink="true">https://lucylyu.life/pilates/articles/unstable-training/</guid>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0800</pubDate>
-      <description>躺在一根泡沫轴上，整条后背压着它，两只手贴地。屈膝，把一条腿抬成桌面，再抬另一条。轴开始晃，你整个人绷住。老师说，现在深层核心被激活了。</description>
-    </item>
-    <item>
-      <title>普拉提真相 #004 · 普拉提拉伸课有必要吗？先看你回不回得来</title>
-      <link>https://lucylyu.life/pilates/carousel/truth-004/</link>
-      <guid isPermaLink="true">https://lucylyu.life/pilates/carousel/truth-004/</guid>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0800</pubDate>
-      <description>普拉提真相 #004 · 第一次上普拉提体验课，主要都在拉伸，老师说先把身体拉开。压腿、开髋，每周都比上周深一点，看起来也是进步。 8张图版。</description>
     </item>
   </channel>
 </rss>
